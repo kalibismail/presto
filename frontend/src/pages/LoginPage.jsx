@@ -3,7 +3,7 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { useNavigate } from 'react-router-dom';
 
-const LoginPage = ({ setToken }) => {
+const LoginPage = ({ storeToken }) => {
   const navigate = useNavigate();
   const [email, setEmail] = useState();
   const [password, setPassword] = useState();
@@ -19,7 +19,7 @@ const LoginPage = ({ setToken }) => {
   const submit = (e) => {
     e.preventDefault();
     console.log(email, password);
-    setToken('token');
+    storeToken('token');
     navigate('/dashboard');
   }
   return (
