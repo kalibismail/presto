@@ -25,12 +25,12 @@ const LoginPage = ({ setToken }) => {
   return (
     <>
       <Form onSubmit={submit}>
-        <Form.Group className="mb-3" controlId="formBasicEmail">
+        <Form.Group className="mb-3">
           <Form.Label>Email address</Form.Label>
           <Form.Control onChange={handleEmailChange} type="email" placeholder="Enter email" />
         </Form.Group>
 
-        <Form.Group className="mb-3" controlId="formBasicPassword">
+        <Form.Group className="mb-3">
           <Form.Label>Password</Form.Label>
           <Form.Control onChange={handlePasswordChange} type="password" placeholder="Password" />
         </Form.Group>
