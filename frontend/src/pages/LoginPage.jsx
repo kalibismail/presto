@@ -19,6 +19,7 @@ const LoginPage = () => {
 
   const submit = (e) => {
     e.preventDefault();
+    console.log(email, password);
     navigate('/dashboard')
   }
   return (
