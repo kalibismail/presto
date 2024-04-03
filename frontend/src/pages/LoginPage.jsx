@@ -2,12 +2,11 @@ import React, { useState } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import axios from 'axios'
-import { useNavigate } from 'react-router-dom'; // import navigate
-
+import { useNavigate } from 'react-router-dom';
 const LoginPage = ({ storeToken }) => {
   const [email, setEmail] = useState();
   const [password, setPassword] = useState();
-  const navigate = useNavigate(); // declare navigte
+  const navigate = useNavigate();
 
   const handleEmailChange = (e) => {
     setEmail(e.target.value)
