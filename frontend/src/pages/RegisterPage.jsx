@@ -30,9 +30,9 @@ const RegisterPage = ({ storeToken }) => {
     try {
       e.preventDefault();
       const response = await axios.post(URL, {
-        email: email,
-        name: name,
-        password: password,
+        email,
+        name,
+        password,
       });
       storeToken(response.data.token);
     } catch (error) {
