@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios'
 
 const LoginPage = ({ storeToken }) => {
   const navigate = useNavigate();
@@ -16,11 +17,15 @@ const LoginPage = ({ storeToken }) => {
     setPassword(e.target.value)
   }
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    console.log(email, password);
-    storeToken('token');
-    navigate('/dashboard');
+    try {
+      const response = await axios.post('http://localhost:5005/admin/auth/login', { email, password })
+      storeToken(response.data.token);
+      navigate('/dashboard');
+    } catch (err) {
+      alert(err.response.data.error)
+    }
   }
   return (
     <>
