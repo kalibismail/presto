@@ -2,12 +2,14 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
-const RegisterPage = () => {
+const RegisterPage = ({ setToken }) => {
   const [email, setEamil] = React.useState('');
   const [name, setName] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [cpassword, setCpassword] = React.useState('');
+  const navigate = useNavigate();
 
   const handleEmail = (e) => {
     setEamil(e.target.value);
@@ -28,6 +30,8 @@ const RegisterPage = () => {
     e.preventDefault();
     console.log('register');
     console.log(email, name, password, cpassword);
+    setToken('token');
+    navigate('/dashboard')
   };
 
   return <div style={ { width: '400px', margin: '0 auto' } }>
