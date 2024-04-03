@@ -1,7 +1,8 @@
-function RegisterPage() {
+import 'bootstrap/dist/css/bootstrap.min.css';
+import React from 'react';
 
-    return <></>
+const RegisterPage = () => {
+  return <>Hello register</>
 }
 
-
-export default RegisterPage
+export default RegisterPage;

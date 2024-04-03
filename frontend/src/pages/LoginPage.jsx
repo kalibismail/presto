@@ -1,9 +1,7 @@
-function LoginPage() {
+import React from 'react';
 
-    return 
-    <>
-    </>
+const LoginPage = () => {
+  return <>Login</>
 }
-
 
 export default LoginPage
