@@ -6,15 +6,16 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
 const RegisterPage = ({ storeToken }) => {
-  const [email, setEamil] = React.useState('');
+  const [email, setEmail] = React.useState('');
   const [name, setName] = React.useState('');
   const [password, setPassword] = React.useState('');
+  const [popup, setPopup] = React.useState(null);
+  const [errorMsg, setErrorMsg] = React.useState(null);
   const navigate = useNavigate();
-  // const [cpassword, setCpassword] = React.useState('');
   const URL = 'http://localhost:5005/admin/auth/register';
 
   const handleEmail = (e) => {
-    setEamil(e.target.value);
+    setEmail(e.target.value);
   };
 
   const handleName = (e) => {
@@ -24,9 +25,16 @@ const RegisterPage = ({ storeToken }) => {
     setPassword(e.target.value);
   };
 
-  // const handleCpassword = (e) => {
-  //   setCpassword(e.target.value);
-  // };
+  const handleCpassword = (e) => {
+    if (e.target.value !== password) {
+      setPopup("password doesn't match");
+    } else {
+      setPopup(null);
+    }
+  };
+
+  // compare password with cpassword
+  // pop up error msg
 
   const register = async (e) => {
     try {
@@ -38,7 +46,7 @@ const RegisterPage = ({ storeToken }) => {
       });
       storeToken(response.data.token);
     } catch (error) {
-      alert(error.response.data.error);
+      setErrorMsg(error.response.data.error);
     }
   };
 
@@ -60,9 +68,10 @@ const RegisterPage = ({ storeToken }) => {
     <Form.Control type="password" placeholder="Password" onChange={handlePassword}/>
   </Form.Group>
   <Form.Group className="mb-3">
-    <Form.Label>Confirm Password</Form.Label>
-    <Form.Control type="password" placeholder="Password"/>
+    <Form.Label>Confirm Password { popup && <Form.Text style={ { color: 'red' } }>{popup}</Form.Text> }</Form.Label>
+    <Form.Control type="password" placeholder="Password" onChange={handleCpassword}/>
   </Form.Group>
+  <div>{ errorMsg && <Form.Text style={ { color: 'red' } }>{errorMsg}</Form.Text> }</div>
   <Button variant="primary" type="submit" onClick={register}>Register</Button>
   <Button onClick={() => navigate('/login')} variant="secondary" type="button"> Login</Button>
 </Form>
