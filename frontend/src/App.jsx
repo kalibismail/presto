@@ -12,10 +12,18 @@ function App () {
     localStorage.setItem('token', t);
     setToken(t);
   }
+
+  const removeToken = () => {
+    localStorage.removeItem('token')
+    setToken(null);
+  }
+
   // only working when token updated
   useEffect(() => {
     if (localStorage.getItem('token')) {
       setLoggedIn(true);
+    } else {
+      setLoggedIn(false);
     }
   }, [token]);
 
@@ -24,7 +32,7 @@ function App () {
       <Routes>
       <Route path="/login" element={!loggedIn ? <LoginPage storeToken={storeToken} /> : <Navigate replace to="/dashboard" />} />
       <Route path="/register" element={!loggedIn ? <RegisterPage storeToken={storeToken} /> : <Navigate replace to="/dashboard" />} />
-      <Route path="/dashboard" element={loggedIn ? <DashboardPage /> : <Navigate replace to="/login" />} />
+      <Route path="/dashboard" element={loggedIn ? <DashboardPage removeToken={removeToken}/> : <Navigate replace to="/login" />} />
       <Route path="*" element={<Navigate replace to="/login" />} />
       </Routes>
     </Router>
