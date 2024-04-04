@@ -3,11 +3,13 @@ import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import React from 'react';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const RegisterPage = ({ storeToken }) => {
   const [email, setEamil] = React.useState('');
   const [name, setName] = React.useState('');
   const [password, setPassword] = React.useState('');
+  const navigate = useNavigate();
   // const [cpassword, setCpassword] = React.useState('');
   const URL = 'http://localhost:5005/admin/auth/register';
 
@@ -62,6 +64,7 @@ const RegisterPage = ({ storeToken }) => {
     <Form.Control type="password" placeholder="Password"/>
   </Form.Group>
   <Button variant="primary" type="submit" onClick={register}>Register</Button>
+  <Button onClick={() => navigate('/login')} variant="secondary" type="button"> Login</Button>
 </Form>
 </div>
 }
