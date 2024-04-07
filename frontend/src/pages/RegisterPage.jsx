@@ -35,7 +35,6 @@ const RegisterPage = ({ storeToken }) => {
 
   // compare password with cpassword
   // pop up error msg
-
   const register = async (e) => {
     try {
       e.preventDefault();
@@ -50,7 +49,16 @@ const RegisterPage = ({ storeToken }) => {
     }
   };
 
-  return <div style={ { width: '400px', margin: '0 auto' } }>
+  const handleKeyDown = (e) => {
+    console.log('hello');
+    switch (e.key) {
+      case 'Enter': {
+        register();
+      }
+    }
+  }
+
+  return <div style={ { width: '400px', margin: '0 auto' }} onKeyDown={handleKeyDown}>
     <div style={ { textAlign: 'center' } }><h1>Register</h1></div>
     <Form>
   <Form.Group className="mb-3">
