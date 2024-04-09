@@ -51,7 +51,6 @@ const RegisterPage = ({ storeToken }) => {
   };
 
   const handleKeyDown = (e) => {
-    console.log('hello');
     switch (e.key) {
       case 'Enter': {
         register();
