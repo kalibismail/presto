@@ -9,9 +9,9 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 
-const Board = ({ data }) => {
+const Board = ({ data, appendPresentation }) => {
   const [open, setOpen] = useState(false);
-  const [cards, setCards] = useState([]);
+  const [presentations, setPresentations] = useState([]);
   const Container = styled.div`
       height: 90vh;
       width: 100vw;
@@ -19,16 +19,18 @@ const Board = ({ data }) => {
 
   useEffect(() => {
     convertDataToCards();
-  }, [])
+  }, [data])
 
   const convertDataToCards = () => {
-    console.log('converting data to cards');
+    if (!data.presentations || (data.presentations && !data.presentations.length)) return
+    console.log('converting data to presentations');
+    setPresentations(data.presentations)
   }
 
-  const addThumbnail = (title) => {
-    console.log('add thumbnail');
-    const newCard = { id: cards.length + 1, title: title, desc: '' };
-    setCards([...cards, newCard]);
+  const addPresentation = (title) => {
+    const newPresentation = { id: presentations.length + 1, title, desc: '' };
+    appendPresentation(newPresentation)
+    setPresentations([...presentations, newPresentation]);
   };
 
   const handleClickOpen = () => {
@@ -58,8 +60,7 @@ const Board = ({ data }) => {
                               const formData = new FormData(event.currentTarget);
                               const formJson = Object.fromEntries(formData.entries());
                               const title = formJson.title;
-                              console.log(title);
-                              addThumbnail(title);
+                              addPresentation(title);
                               handleClose();
                             },
                           }}
@@ -85,7 +86,7 @@ const Board = ({ data }) => {
                       </Dialog>
                   </React.Fragment>
 
-                  {cards.map((card, index) => (
+                  {presentations.length > 0 && presentations.map((card, index) => (
                     <Thumbnail key={index} id={card.id} title={card.title} desc={card.desc}/>
                   ))}
               </div>

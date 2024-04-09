@@ -4,7 +4,7 @@ import NavBar from '../components/Nav';
 import Board from '../components/Board';
 
 const DashboardPage = ({ removeToken }) => {
-  const [data, setData] = useState([]);
+  const [data, setData] = useState({ presentations: [] });
   const URL = 'http://localhost:5005/store';
 
   useEffect(() => {
@@ -19,20 +19,18 @@ const DashboardPage = ({ removeToken }) => {
           Authorization: token,
         },
       });
-      setData(response.data.store);
-      console.log(response.data.store);
+      setData(response.data.store.store);
     } catch (error) {
-      console.log(error);
+      console.error(error);
     }
   }
 
   const postUserData = async () => {
     try {
       const token = localStorage.getItem('token');
-      console.log(token);
       const response = await axios.put(URL, {
         store: {
-          data: {},
+          presentations: data.presentations,
         },
       }, {
         headers: {
@@ -46,10 +44,19 @@ const DashboardPage = ({ removeToken }) => {
     }
   };
 
+  const appendPresentation = async (presentation) => {
+    if (!data.presentations) {
+      data.presentations = []
+    }
+    data.presentations.push(presentation)
+    setData(data)
+    postUserData(data)
+  }
+
   return (
     <>
       <NavBar name={'Dashboard'} removeToken={removeToken} postUserData={postUserData}/>
-      <Board data={data} />
+      <Board data={data} appendPresentation={appendPresentation} />
     </>
   );
 }
