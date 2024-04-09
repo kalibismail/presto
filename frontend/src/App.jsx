@@ -28,6 +28,7 @@ function App () {
   return (
       <Router>
         <Routes>
+          <Route path="*" element={loggedIn ? <DashboardPage removeToken={removeToken}/> : <Navigate replace to="/login" />} />
           <Route path="/presentation/:presentationId" element={loggedIn ? <PresentationPage removeToken={removeToken}/> : <Navigate replace to="/login"/>} />
           <Route path="/dashboard" element={loggedIn ? <DashboardPage removeToken={removeToken}/> : <Navigate replace to="/login" />} />
           <Route path="/login" element={!loggedIn ? <LoginPage storeToken={storeToken} /> : <Navigate replace to="/dashboard" />} />
