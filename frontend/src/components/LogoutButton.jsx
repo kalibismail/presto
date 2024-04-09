@@ -11,17 +11,6 @@ const LogoutButton = ({ removeToken, postUserData }) => {
     postUserData();
     removeToken();
     navigate('/login');
-    //   const token = localStorage.getItem('token');
-    //   try {
-    //     const response = await axios.post('http://localhost:5005/admin/auth/logout', {
-    //       headers: {
-    //         Authorization: token,
-    //       },
-    //     })
-    //     console.log(response.data);
-    //   } catch (err) {
-    //     console.log(err);
-    //   }
   }
 
   return <Button onClick={logout} variant='text'> Logout</Button>
