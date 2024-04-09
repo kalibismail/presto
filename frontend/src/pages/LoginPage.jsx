@@ -22,6 +22,7 @@ const LoginPage = ({ storeToken }) => {
     try {
       const response = await axios.post('http://localhost:5005/admin/auth/login', { email, password })
       storeToken(response.data.token);
+      navigate('/dashboard')
     } catch (err) {
       setErrorMsg(err.response.data.error)
     }

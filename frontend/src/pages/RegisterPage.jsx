@@ -44,6 +44,7 @@ const RegisterPage = ({ storeToken }) => {
         password,
       });
       storeToken(response.data.token);
+      navigate('/dashboard')
     } catch (error) {
       setErrorMsg(error.response.data.error);
     }
