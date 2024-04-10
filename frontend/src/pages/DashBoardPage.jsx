@@ -19,18 +19,20 @@ const DashboardPage = ({ removeToken }) => {
           Authorization: token,
         },
       });
-      setData(response.data.store.store);
+      if (response.data.store.presentations) {
+        setData(response.data.store);
+      }
     } catch (error) {
       console.error(error);
     }
   }
 
-  const postUserData = async () => {
+  const postUserData = async (newData) => {
     try {
       const token = localStorage.getItem('token');
       const response = await axios.put(URL, {
         store: {
-          presentations: data.presentations,
+          presentations: newData.presentations,
         },
       }, {
         headers: {
@@ -45,12 +47,11 @@ const DashboardPage = ({ removeToken }) => {
   };
 
   const appendPresentation = async (presentation) => {
-    if (!data.presentations) {
-      data.presentations = []
-    }
-    data.presentations.push(presentation)
-    setData(data)
-    postUserData(data)
+    const newData = { ...data }
+    newData.presentations = [...data.presentations, presentation]
+    console.log(newData)
+    setData(newData)
+    await postUserData(newData)
   }
 
   return (
