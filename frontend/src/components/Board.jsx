@@ -30,7 +30,6 @@ const Board = ({ data, appendPresentation }) => {
   const addPresentation = (title) => {
     const newPresentation = { id: presentations.length + 1, title, desc: '' };
     appendPresentation(newPresentation)
-    setPresentations([...presentations, newPresentation]);
   };
 
   const handleClickOpen = () => {
