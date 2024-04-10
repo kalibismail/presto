@@ -50,17 +50,9 @@ const RegisterPage = ({ storeToken }) => {
     }
   };
 
-  const handleKeyDown = (e) => {
-    switch (e.key) {
-      case 'Enter': {
-        register();
-      }
-    }
-  }
-
-  return <div style={ { width: '400px', margin: '0 auto' }} onKeyDown={handleKeyDown}>
+  return <div style={ { width: '400px', margin: '0 auto' }}>
     <div style={ { textAlign: 'center' } }><h1>Register</h1></div>
-    <Form>
+    <Form onSubmit={ register }>
   <Form.Group className="mb-3">
     <Form.Label>Email address</Form.Label>
     <Form.Control type="email" placeholder="Enter email" onChange={handleEmail}/>
@@ -80,7 +72,7 @@ const RegisterPage = ({ storeToken }) => {
     <Form.Control type="password" placeholder="Password" onChange={handleCpassword}/>
   </Form.Group>
   <div>{ errorMsg && <Form.Text style={ { color: 'red' } }>{errorMsg}</Form.Text> }</div>
-  <Button variant="primary" type="submit" onClick={register}>Register</Button>
+  <Button variant="primary" type="submit">Register</Button>
   <Button onClick={() => navigate('/login')} variant="secondary" type="button"> Login</Button>
 </Form>
 </div>
