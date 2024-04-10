@@ -48,8 +48,7 @@ const DashboardPage = ({ removeToken }) => {
 
   const appendPresentation = async (presentation) => {
     const newData = { ...data }
-    newData.presentations = [...data.presentations, presentation]
-    console.log(newData)
+    newData.presentations = [presentation, ...data.presentations]
     setData(newData)
     await postUserData(newData)
   }

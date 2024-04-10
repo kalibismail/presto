@@ -1,9 +1,13 @@
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import NavBar from '../components/Nav';
 import React, { useEffect } from 'react';
 
 const PresentationPage = ({ removeToken }) => {
   const { presentationId } = useParams();
+  const location = useLocation()
+  const { presentation } = location.state
+
+  console.log(presentation)
 
   useEffect(() => {
     console.log('"PresentationPage is rendered"');

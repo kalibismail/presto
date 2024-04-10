@@ -28,7 +28,15 @@ const Board = ({ data, appendPresentation }) => {
   }
 
   const addPresentation = (title) => {
-    const newPresentation = { id: presentations.length + 1, title, desc: '' };
+    const now = new Date()
+    const newPresentation = {
+      id: presentations.length + 1,
+      title,
+      desc: '',
+      createdAt: now,
+      modifiedAt: now,
+      slides: [],
+    };
     appendPresentation(newPresentation)
   };
 
@@ -44,7 +52,6 @@ const Board = ({ data, appendPresentation }) => {
       <Container>
           <Box sx={{ height: '100%', transform: 'translateZ(0px)', flexGrow: 1, padding: '20px' }}>
               <div style={{ display: 'flex', gap: '20px', margin: '20px', width: '100vw', flexWrap: 'wrap' }}>
-
                   <React.Fragment>
                       <Button variant="outlined" onClick={handleClickOpen} sx={{ maxWidth: 300, minHeight: 150, border: '2px solid black' }}>
                           Create new presentation
@@ -85,8 +92,8 @@ const Board = ({ data, appendPresentation }) => {
                       </Dialog>
                   </React.Fragment>
 
-                  {presentations.length > 0 && presentations.map((card, index) => (
-                    <Thumbnail key={index} id={card.id} title={card.title} desc={card.desc}/>
+                  {presentations.length > 0 && presentations.map((presentation, index) => (
+                    <Thumbnail key={index} id={presentation.id} title={presentation.title} desc={presentation.desc} presentation={presentation}/>
                   ))}
               </div>
           </Box>
