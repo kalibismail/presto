@@ -3,12 +3,11 @@ import Button from 'react-bootstrap/Button';
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 // import axios from 'axios'
-const LogoutButton = ({ removeToken, postUserData }) => {
+const LogoutButton = ({ removeToken }) => {
   const navigate = useNavigate();
 
   const logout = async (e) => {
     e.preventDefault();
-    postUserData();
     removeToken();
     navigate('/login');
   }
