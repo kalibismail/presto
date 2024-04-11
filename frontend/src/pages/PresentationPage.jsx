@@ -41,6 +41,12 @@ const PresentationPage = ({ removeToken }) => {
     setTitle(event.target.value);
   };
 
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter') {
+      toggleEdit()
+    }
+  };
+
   const toggleEdit = () => {
     if (isEditing) {
       const newPresentation = { ...presentation }
@@ -59,7 +65,7 @@ const PresentationPage = ({ removeToken }) => {
   return (
     <>
       <NavBar name={'Presentation'} removeToken={removeToken} />
-      <Title>
+      <Title onKeyDown={handleKeyDown}>
         <input
           type='text'
           value={title}
