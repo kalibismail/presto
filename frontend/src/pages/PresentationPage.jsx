@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 import NavBar from '../components/Nav';
 import styled from 'styled-components';
 import Button from 'react-bootstrap/Button';
 
 const PresentationPage = ({ removeToken }) => {
-  // const { presentationId } = useParams();
+  const { presentationId } = useParams();
   const location = useLocation();
   const { presentation } = location.state;
   const [slides, setSlide] = useState([]);

@@ -1,11 +1,11 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const Thumbnail = ({ id, title, desc }) => {
+const Thumbnail = ({ id, title, desc, presentation }) => {
   const navigate = useNavigate();
 
   const display = () => {
-    navigate(`/presentation/${id}`);
+    navigate(`/presentation/${id}`, { state: { presentation } });
   }
 
   return (
