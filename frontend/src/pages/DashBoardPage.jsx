@@ -53,6 +53,12 @@ const DashboardPage = ({ removeToken }) => {
     await postUserData(newData)
   }
 
+  const updatePresentation = async (presentations) => {
+    const newData = [presentations];
+    setData(presentations);
+    await postUserData(newData);
+  }
+
   return (
     <>
       <NavBar name={'Dashboard'} removeToken={removeToken} postUserData={postUserData}/>
