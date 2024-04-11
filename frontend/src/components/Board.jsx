@@ -40,11 +40,11 @@ const Board = ({ data, appendPresentation }) => {
     appendPresentation(newPresentation)
   };
 
-  const updateSlides = (id, slides) => {
-    const newPresentation = [];
+  // const updateSlides = (id, slides) => {
+  //   const newPresentation = [];
 
-    setPresentations(newPresentation);
-  }
+  //   setPresentations(newPresentation);
+  // }
 
   const handleClickOpen = () => {
     setOpen(true);
