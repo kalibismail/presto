@@ -1,37 +1,40 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation, useParams } from 'react-router-dom';
+import React, { useContext, useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
 import NavBar from '../components/Nav';
 import styled from 'styled-components';
 import Button from 'react-bootstrap/Button';
+import { PresentationsContext } from '../PresentationsContext';
 
 const PresentationPage = ({ removeToken }) => {
   const { presentationId } = useParams();
-  const location = useLocation();
-  const { presentation } = location.state;
-  const [slides, setSlide] = useState([]);
-  const [count, setCount] = useState(0);
+  const { presentations, setPresentations } = useContext(PresentationsContext)
+  const [presentation, setPresentation] = useState(presentations.filter(p => p.id === Number(presentationId))[0])
+  const [slides, setSlides] = useState(presentation.slides);
+  const [count, setCount] = useState(slides.length);
   const [isEditing, setIsEditing] = useState(false);
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState(presentation.title);
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
 
   useEffect(() => {
-    console.log(presentation);
-    setCount(slides.length);
-    setTitle(presentation.title);
-    if (presentation.slides) {
-      setSlide(presentation.slides);
-    }
-  }, []);
+    const newPresentations = [...presentations]
+    const index = newPresentations.indexOf(newPresentations.filter(p => p.id === Number(presentationId))[0])
+    newPresentations[index] = presentation
+    setPresentations(newPresentations)
+  }, [presentation])
 
   const addSlide = () => {
-    const newSlide = [...slides];
-    newSlide.push({
+    const newSlide = {
       slide_no: count,
       elements: {},
-    });
+    }
+    const newSlides = [...slides, newSlide]
     setCount(count + 1);
-    setSlide(newSlide);
-    presentation.slides = slides;
+    setSlides([...slides, newSlide]);
+    const newPresentation = { ...presentation }
+    newPresentation.slides = newSlides
+    const now = new Date()
+    newPresentation.modifiedAt = now.toISOString()
+    setPresentation(newPresentation)
   };
 
   const handleTitleChange = (event) => {
@@ -40,7 +43,11 @@ const PresentationPage = ({ removeToken }) => {
 
   const toggleEdit = () => {
     if (isEditing) {
-      presentation.title = title;
+      const newPresentation = { ...presentation }
+      newPresentation.title = title;
+      const now = new Date()
+      newPresentation.modifiedAt = now.toISOString()
+      setPresentation(newPresentation)
     }
     setIsEditing(!isEditing);
   };

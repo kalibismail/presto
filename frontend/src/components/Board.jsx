@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import Thumbnail from './Thumbnail';
 import Box from '@mui/material/Box';
 import styled from 'styled-components';
@@ -8,23 +8,18 @@ import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
+import { PresentationsContext } from '../PresentationsContext';
 
-const Board = ({ data, appendPresentation }) => {
+const Board = () => {
   const [open, setOpen] = useState(false);
-  const [presentations, setPresentations] = useState([]);
+  const { presentations, setPresentations } = useContext(PresentationsContext)
   const Container = styled.div`
       height: 90vh;
       width: 100vw;
   `;
 
-  useEffect(() => {
-    convertDataToCards();
-  }, [data])
-
-  const convertDataToCards = () => {
-    if (!data.presentations || (data.presentations && !data.presentations.length)) return
-    console.log('converting data to presentations');
-    setPresentations(data.presentations)
+  const appendPresentation = (presentation) => {
+    setPresentations([presentation, ...presentations])
   }
 
   const addPresentation = (title) => {
@@ -33,18 +28,12 @@ const Board = ({ data, appendPresentation }) => {
       id: presentations.length + 1,
       title,
       desc: '',
-      createdAt: now,
-      modifiedAt: now,
+      createdAt: now.toISOString(),
+      modifiedAt: now.toISOString(),
       slides: [],
     };
     appendPresentation(newPresentation)
   };
-
-  // const updateSlides = (id, slides) => {
-  //   const newPresentation = [];
-
-  //   setPresentations(newPresentation);
-  // }
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -97,9 +86,8 @@ const Board = ({ data, appendPresentation }) => {
                           </DialogActions>
                       </Dialog>
                   </React.Fragment>
-
                   {presentations.length > 0 && presentations.map((presentation, index) => (
-                    <Thumbnail key={index} id={presentation.id} title={presentation.title} desc={presentation.desc} presentation={presentation}/>
+                    <Thumbnail key={index} presentation={presentation}/>
                   ))}
               </div>
           </Box>
