@@ -8,6 +8,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContentText from '@mui/material/DialogContentText';
+import TextField from '@mui/material/TextField';
 import { PresentationsContext } from '../PresentationsContext';
 
 const PresentationPage = ({ removeToken }) => {
@@ -20,6 +21,7 @@ const PresentationPage = ({ removeToken }) => {
   const [title, setTitle] = useState(presentation.title);
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
   const [open, setOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -50,10 +52,6 @@ const PresentationPage = ({ removeToken }) => {
     setPresentations(newPresentations);
     navigate('/dashboard')
   }
-
-  const handleTitleChange = (event) => {
-    setTitle(event.target.value);
-  };
 
   const handleKeyDown = (event) => {
     if (event.key === 'Enter') {
@@ -88,25 +86,62 @@ const PresentationPage = ({ removeToken }) => {
     setOpen(false);
   };
 
+  const handleClickEditOpen = () => {
+    setEditOpen(true);
+  };
+
+  const handleEditClose = () => {
+    setEditOpen(false);
+  };
+
   return (
     <>
       <div onKeyDown={handleKeyDown}>
       <NavBar name={'Presentation'} removeToken={removeToken} />
-      <Title onKeyDown={handleKeyDown}>
-        <input
-          type='text'
-          value={title}
-          onChange={handleTitleChange}
-          disabled={!isEditing}
-        />
-        <Button onClick={toggleEdit} variant='text'>
-          {isEditing ? 'Save' : 'Change title'}
-        </Button>
+      <Title >
+        <label>{title}</label>
         <Button onClick={addSlide} variant='text'> Add slides</Button>
         <Button onClick={handleBack} variant='text'> Back</Button>
         <Button variant="outlined" onClick={handleClickOpen}>
         Delete presentation
       </Button>
+      <Button variant="outlined" onClick={handleClickEditOpen} sx={{ maxWidth: 300, minHeight: 150, border: '2px solid black' }}>
+          Edit title
+      </Button>
+      <Dialog
+          open={editOpen}
+          onClose={handleClose}
+          PaperProps={{
+            component: 'form',
+            onSubmit: (event) => {
+              event.preventDefault();
+              const formData = new FormData(event.currentTarget);
+              const formJson = Object.fromEntries(formData.entries());
+              const title = formJson.title;
+              setTitle(title);
+              handleEditClose();
+            },
+          }}
+      >
+          <DialogTitle>Change presentation title</DialogTitle>
+          <DialogContent>
+          <TextField
+              autoFocus
+              required
+              margin="dense"
+              id="name"
+              name="title"
+              label="Title"
+              type="text"
+              fullWidth
+              variant="standard"
+          />
+          </DialogContent>
+          <DialogActions>
+          <Button onClick={handleEditClose}>Cancel</Button>
+          <Button type="submit" >Submit</Button>
+          </DialogActions>
+      </Dialog>
       <Dialog
         open={open}
         onClose={handleClose}
