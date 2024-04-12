@@ -20,7 +20,7 @@ const ImageButton = () => {
 
   return (
       <>
-      <ToolElement><CiImageOn onClick={handleOpen}/></ToolElement>
+      <ToolElement onClick={handleOpen}><CiImageOn/></ToolElement>
       <Dialog
         open={open}
         onClose={handleClose}
@@ -48,19 +48,19 @@ const ImageButton = () => {
         <TextField
             required
             margin="dense"
-            id="text"
-            name="text"
-            label="Text"
-            type="text"
+            id="url"
+            name="url"
+            label="URL or base64 string"
+            type="url"
             fullWidth
             variant="standard"
         />
         <TextField
             required
             margin="dense"
-            id="font-size"
-            name="font-size"
-            label="Font-ize"
+            id="desc"
+            name="desc"
+            label="Description"
             type="text"
             fullWidth
             variant="standard"

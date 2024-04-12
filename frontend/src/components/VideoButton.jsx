@@ -7,6 +7,8 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import TextField from '@mui/material/TextField';
+import Checkbox from '@mui/material/Checkbox';
+import FormControlLabel from '@mui/material/FormControlLabel';
 
 const VideoButton = () => {
   const [open, setOpen] = useState(false);
@@ -20,7 +22,7 @@ const VideoButton = () => {
 
   return (
       <>
-      <ToolElement><FaFileVideo onClick={handleOpen}/></ToolElement>
+      <ToolElement onClick={handleOpen}><FaFileVideo/></ToolElement>
       <Dialog
         open={open}
         onClose={handleClose}
@@ -48,23 +50,14 @@ const VideoButton = () => {
         <TextField
             required
             margin="dense"
-            id="text"
-            name="text"
-            label="Text"
+            id="url"
+            name="url"
+            label="URL"
             type="text"
             fullWidth
             variant="standard"
         />
-        <TextField
-            required
-            margin="dense"
-            id="font-size"
-            name="font-size"
-            label="Font-ize"
-            type="text"
-            fullWidth
-            variant="standard"
-        />
+        <FormControlLabel required control={<Checkbox />} label="Auto-play" />
         </DialogContent>
         <DialogActions>
         <Button onClick={handleClose}>Cancel</Button>

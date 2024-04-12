@@ -20,7 +20,7 @@ const CodeBloack = () => {
 
   return (
       <>
-      <ToolElement><VscCode onClick={handleOpen}/></ToolElement>
+      <ToolElement onClick={handleOpen}><VscCode/></ToolElement>
       <Dialog
         open={open}
         onClose={handleClose}
@@ -48,9 +48,9 @@ const CodeBloack = () => {
         <TextField
             required
             margin="dense"
-            id="text"
-            name="text"
-            label="Text"
+            id="code"
+            name="code"
+            label="Code"
             type="text"
             fullWidth
             variant="standard"
@@ -60,7 +60,7 @@ const CodeBloack = () => {
             margin="dense"
             id="font-size"
             name="font-size"
-            label="Font-ize"
+            label="Font-size"
             type="text"
             fullWidth
             variant="standard"

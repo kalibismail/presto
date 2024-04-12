@@ -20,7 +20,7 @@ const TextButton = () => {
 
   return (
       <>
-      <ToolElement><CiText onClick={handleOpen}/></ToolElement>
+      <ToolElement onClick={handleOpen}><CiText/></ToolElement>
       <Dialog
         open={open}
         onClose={handleClose}
@@ -60,7 +60,7 @@ const TextButton = () => {
             margin="dense"
             id="font-size"
             name="font-size"
-            label="Font-ize"
+            label="Font-size"
             type="text"
             fullWidth
             variant="standard"
