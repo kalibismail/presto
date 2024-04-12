@@ -31,6 +31,19 @@ const PresentationPage = ({ removeToken }) => {
     setPresentations(newPresentations)
   }, [presentation])
 
+  useEffect(() => {
+    if (!slides.length) {
+      addSlide()
+    }
+    setSelectedSlideIndex(0)
+  }, [])
+
+  useEffect(() => {
+    const newPresentation = { ...presentation }
+    newPresentation.title = title
+    setPresentation(newPresentation)
+  }, [title])
+
   const addSlide = () => {
     const newSlide = {
       slide_no: count,
@@ -182,7 +195,9 @@ const PresentationPage = ({ removeToken }) => {
 
 const Container = styled.div`
   display: flex;
+  flex-grow: 1;
   flex-direction: row;
+  height: calc(100vh - 38px - 48px);
   gap: 10px;
   padding: 10px;
   background-color: black;
@@ -196,14 +211,15 @@ const Title = styled.div`
 
 const SlideList = styled.div`
   display: flex;
+  overflow-y: auto;
   flex-direction: column;
   gap: 20px;
-  padding: 10px;
 `;
 
 const ListElement = styled.div`
   width: 200px;
   height: 150px;
+  flex-shrink: 0;
   background-color: pink;
   transition: background-color 0.3s ease;  // Smooth transition for the background color change
   cursor: pointer;  // Changes the cursor to a pointer when the mouse hovers over this element
@@ -213,8 +229,7 @@ const ListElement = styled.div`
   }
 `;
 const Content = styled.div`
-  width: 1200px;
-  height: 600px;
+  width: 100%;
   background-color: white;
 `
 
