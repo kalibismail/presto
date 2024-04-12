@@ -207,11 +207,10 @@ const Container = styled.div`
   display: flex;
   flex-grow: 1;
   flex-direction: row;
-  height: calc(100vh - 38px - 48px);
+  height: calc(100vh - 66px - 48px);
   gap: 10px;
   padding: 10px;
   background-color: black;
-  height: 84vh;
 `;
 
 const Title = styled.div`
@@ -229,18 +228,20 @@ const Tools = styled.div`
 `
 
 const BackDelete = styled.div`
-  display: flex;            // Keeps inner items aligned as needed
-  justify-content: flex-end;  // Aligns children to the right
-  margin-left: auto;       // Pushes the div itself to the right
-  width: auto;             // Adjust width as necessary
+  display: flex;
+  justify-content: flex-end;
+  margin-left: auto;
+  width: auto;
   padding-right: 20px;
 `;
 
 const SlideList = styled.div`
   display: flex;
   overflow-y: auto;
+  min-width: 200px;
+  align-items: center;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
 `;
 
 const ListElement = styled.div`
