@@ -170,8 +170,13 @@ const ListElement = styled.div`
   width: 200px;
   height: 150px;
   background-color: pink;
-`
+  transition: background-color 0.3s ease;  // Smooth transition for the background color change
+  cursor: pointer;  // Changes the cursor to a pointer when the mouse hovers over this element
 
+  &:hover {
+    background-color: lightblue;  // Change to lightblue when hovered
+  }
+`;
 const Content = styled.div`
   width: 1200px;
   height: 600px;

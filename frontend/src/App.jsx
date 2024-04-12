@@ -10,7 +10,7 @@ function App () {
   const [loggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
-    setLoggedIn(!!localStorage.getItem('token'));
+    setLoggedIn(localStorage.getItem('token') !== null);
   }, []);
 
   const storeToken = (token) => {
@@ -28,8 +28,8 @@ function App () {
       <Route path="*" element={<DashboardPage removeToken={removeToken} />} />
       <Route path="/presentation/:presentationId" element={<PresentationPage removeToken={removeToken} />} />
       <Route path="/dashboard" element={<DashboardPage removeToken={removeToken} />} />
-      <Route path="/login" element={<LoginPage storeToken={storeToken} />} />
-      <Route path="/register" element={<RegisterPage storeToken={storeToken} />} />
+      <Route path="/login" element={!loggedIn ? <LoginPage storeToken={storeToken} /> : <Navigate replace to="/dashboard" />} />
+      <Route path="/register" element={!loggedIn ? <RegisterPage storeToken={storeToken} /> : <Navigate replace to="/dashboard" />} />
     </Routes>
   );
 
@@ -45,6 +45,7 @@ function App () {
           <Route path="*" element={<Navigate replace to="/login" />} />
           <Route path="/login" element={<LoginPage storeToken={storeToken} />} />
           <Route path="/register" element={<RegisterPage storeToken={storeToken} />} />
+          <Route path="/dashboard" element={loggedIn ? <DashboardPage /> : <Navigate replace to="/login" />} />
         </Routes>
           )}
     </Router>
