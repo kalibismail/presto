@@ -10,6 +10,10 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContentText from '@mui/material/DialogContentText';
 import TextField from '@mui/material/TextField';
 import { PresentationsContext } from '../PresentationsContext';
+import TextButton from '../components/TextButton';
+import ImageButton from '../components/ImageButton';
+import VideoButton from '../components/VideoButton';
+import CodeBloack from '../components/CodeBloack';
 import Arrows from '../components/Arrows';
 
 const PresentationPage = ({ removeToken }) => {
@@ -120,7 +124,12 @@ const PresentationPage = ({ removeToken }) => {
             Edit title
         </Button>
         <Button onClick={addSlide} variant='text'> Add slides</Button>
-        <Tools></Tools>
+        <Tools>
+        <TextButton></TextButton>
+        <ImageButton></ImageButton>
+        <CodeBloack></CodeBloack>
+        <VideoButton></VideoButton>
+      </Tools>
         <BackDelete>
           <Dialog
               open={editOpen}
@@ -217,6 +226,7 @@ const Title = styled.div`
 `;
 
 const Tools = styled.div`
+  margin-left: 20px;
   display: flex;
   gap: 10px;
 `
