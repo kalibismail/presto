@@ -1,19 +1,26 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import NavBar from '../components/Nav';
 import styled from 'styled-components';
 import Button from 'react-bootstrap/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContentText from '@mui/material/DialogContentText';
 import { PresentationsContext } from '../PresentationsContext';
 
 const PresentationPage = ({ removeToken }) => {
   const { presentationId } = useParams();
-  const { presentations, setPresentations } = useContext(PresentationsContext)
+  const { presentations, setPresentations} = useContext(PresentationsContext);
   const [presentation, setPresentation] = useState(presentations.filter(p => p.id === Number(presentationId))[0])
   const [slides, setSlides] = useState(presentation.slides);
   const [count, setCount] = useState(slides.length);
   const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState(presentation.title);
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
+  const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const newPresentations = [...presentations]
@@ -37,13 +44,23 @@ const PresentationPage = ({ removeToken }) => {
     setPresentation(newPresentation)
   };
 
+  const deletePresentation = () => {
+    console.log('deleting presentation')
+    const newPresentations = presentations.filter(p => p.id !== Number(presentationId));
+    setPresentations(newPresentations);
+    navigate('/dashboard')
+  }
+
   const handleTitleChange = (event) => {
     setTitle(event.target.value);
   };
 
   const handleKeyDown = (event) => {
     if (event.key === 'Enter') {
-      toggleEdit()
+      toggleEdit();
+    } else if (event.key === 'Backspace' || event.key === 'Delete') {
+      console.log('backspace enter');
+      navigate('/dashboard');
     }
   };
 
@@ -62,8 +79,17 @@ const PresentationPage = ({ removeToken }) => {
     setSelectedSlideIndex(index);
   };
 
+  const handleClickOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
   return (
     <>
+      <div onKeyDown={handleKeyDown}>
       <NavBar name={'Presentation'} removeToken={removeToken} />
       <Title onKeyDown={handleKeyDown}>
         <input
@@ -76,6 +102,28 @@ const PresentationPage = ({ removeToken }) => {
           {isEditing ? 'Save' : 'Change title'}
         </Button>
         <Button onClick={addSlide} variant='text'> Add slides</Button>
+        <Button variant="outlined" onClick={handleClickOpen}>
+        Delete presentation
+      </Button>
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle id="alert-dialog-title">
+          {'Delete this presentation'}
+        </DialogTitle>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description">
+            Are you sure?
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleClose}>No</Button>
+          <Button onClick={deletePresentation} autoFocus>Yes</Button>
+        </DialogActions>
+      </Dialog>
       </Title>
       <Container>
         <SlideList>
@@ -90,6 +138,7 @@ const PresentationPage = ({ removeToken }) => {
           </Content>
         )}
       </Container>
+      </div>
     </>
   );
 };
