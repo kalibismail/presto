@@ -12,7 +12,7 @@ import { PresentationsContext } from '../PresentationsContext';
 
 const PresentationPage = ({ removeToken }) => {
   const { presentationId } = useParams();
-  const { presentations, setPresentations} = useContext(PresentationsContext);
+  const { presentations, setPresentations } = useContext(PresentationsContext);
   const [presentation, setPresentation] = useState(presentations.filter(p => p.id === Number(presentationId))[0])
   const [slides, setSlides] = useState(presentation.slides);
   const [count, setCount] = useState(slides.length);
@@ -58,10 +58,11 @@ const PresentationPage = ({ removeToken }) => {
   const handleKeyDown = (event) => {
     if (event.key === 'Enter') {
       toggleEdit();
-    } else if (event.key === 'Backspace' || event.key === 'Delete') {
-      console.log('backspace enter');
-      navigate('/dashboard');
     }
+  };
+
+  const handleBack = (event) => {
+    navigate('/dashboard')
   };
 
   const toggleEdit = () => {
@@ -102,6 +103,7 @@ const PresentationPage = ({ removeToken }) => {
           {isEditing ? 'Save' : 'Change title'}
         </Button>
         <Button onClick={addSlide} variant='text'> Add slides</Button>
+        <Button onClick={handleBack} variant='text'> Back</Button>
         <Button variant="outlined" onClick={handleClickOpen}>
         Delete presentation
       </Button>
