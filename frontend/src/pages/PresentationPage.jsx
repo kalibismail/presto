@@ -10,6 +10,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContentText from '@mui/material/DialogContentText';
 import TextField from '@mui/material/TextField';
 import { PresentationsContext } from '../PresentationsContext';
+import Arrows from '../components/Arrows';
 
 const PresentationPage = ({ removeToken }) => {
   const { presentationId } = useParams();
@@ -17,7 +18,6 @@ const PresentationPage = ({ removeToken }) => {
   const [presentation, setPresentation] = useState(presentations.filter(p => p.id === Number(presentationId))[0])
   const [slides, setSlides] = useState(presentation.slides);
   const [count, setCount] = useState(slides.length);
-  const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState(presentation.title);
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
   const [open, setOpen] = useState(false);
@@ -66,25 +66,29 @@ const PresentationPage = ({ removeToken }) => {
     navigate('/dashboard')
   }
 
+  const leftSlide = () => {
+    if (selectedSlideIndex !== 0) {
+      setSelectedSlideIndex(selectedSlideIndex - 1)
+    }
+  }
+
+  const rightSlide = () => {
+    if (selectedSlideIndex !== slides.length - 1) {
+      setSelectedSlideIndex(selectedSlideIndex + 1)
+    }
+  }
+
   const handleKeyDown = (event) => {
-    if (event.key === 'Enter') {
-      toggleEdit();
+    console.log(event.key)
+    if (event.key === 'ArrowLeft') {
+      leftSlide()
+    } else if (event.key === 'ArrowRight') {
+      rightSlide()
     }
   };
 
   const handleBack = (event) => {
     navigate('/dashboard')
-  };
-
-  const toggleEdit = () => {
-    if (isEditing) {
-      const newPresentation = { ...presentation }
-      newPresentation.title = title;
-      const now = new Date()
-      newPresentation.modifiedAt = now.toISOString()
-      setPresentation(newPresentation)
-    }
-    setIsEditing(!isEditing);
   };
 
   const displaySlideContent = (index) => {
@@ -108,73 +112,74 @@ const PresentationPage = ({ removeToken }) => {
   };
 
   return (
-    <>
-      <div onKeyDown={handleKeyDown}>
+    <div onKeyDown={e => handleKeyDown(e)}>
       <NavBar name={'Presentation'} removeToken={removeToken} />
       <Title >
         <label><h1>{title}</h1></label>
-      <Button variant="outlined" onClick={handleClickEditOpen} sx={{ maxWidth: 300, minHeight: 150, border: '2px solid black' }}>
-          Edit title
-      </Button>
-      <Button onClick={addSlide} variant='text'> Add slides</Button>
-      <Tools></Tools>
-      <BackDelete>
-      <Dialog
-          open={editOpen}
-          onClose={handleClose}
-          PaperProps={{
-            component: 'form',
-            onSubmit: (event) => {
-              event.preventDefault();
-              const formData = new FormData(event.currentTarget);
-              const formJson = Object.fromEntries(formData.entries());
-              const title = formJson.title;
-              setTitle(title);
-              handleEditClose();
-            },
-          }}
-      >
-          <DialogTitle>Change presentation title</DialogTitle>
-          <DialogContent>
-          <TextField
-              autoFocus
-              required
-              margin="dense"
-              id="name"
-              name="title"
-              label="Title"
-              type="text"
-              fullWidth
-              variant="standard"
-          />
-          </DialogContent>
-          <DialogActions>
-          <Button onClick={handleEditClose}>Cancel</Button>
-          <Button type="submit" >Submit</Button>
-          </DialogActions>
-        </Dialog>
-        <Dialog
-          open={open}
-          onClose={handleClose}
-          aria-labelledby="alert-dialog-title"
-          aria-describedby="alert-dialog-description"
-        >
-          <DialogTitle id="alert-dialog-title">
-            {'Delete this presentation'}
-          </DialogTitle>
-          <DialogContent>
-            <DialogContentText id="alert-dialog-description">
-              Are you sure?
-            </DialogContentText>
-          </DialogContent>
-          <DialogActions>
-            <Button onClick={handleClose}>No</Button>
-            <Button onClick={deletePresentation} autoFocus>Yes</Button>
-          </DialogActions>
-        </Dialog>
-        <Button variant="outlined" color="error" onClick={handleClickOpen}>Delete presentation</Button>
-        <Button onClick={handleBack} variant='text'> Back</Button>
-      </BackDelete>
+        <Button variant="outlined" onClick={handleClickEditOpen} sx={{ maxWidth: 300, minHeight: 150, border: '2px solid black' }}>
+            Edit title
+        </Button>
+        <Button onClick={addSlide} variant='text'> Add slides</Button>
+        <Tools></Tools>
+        <BackDelete>
+          <Dialog
+              open={editOpen}
+              onClose={handleClose}
+              PaperProps={{
+                component: 'form',
+                onSubmit: (event) => {
+                  event.preventDefault();
+                  const formData = new FormData(event.currentTarget);
+                  const formJson = Object.fromEntries(formData.entries());
+                  const title = formJson.title;
+                  setTitle(title);
+                  handleEditClose();
+                },
+              }}
+          >
+            <DialogTitle>Change presentation title</DialogTitle>
+            <DialogContent>
+              <TextField
+                  autoFocus
+                  required
+                  margin="dense"
+                  id="name"
+                  name="title"
+                  label="Title"
+                  type="text"
+                  fullWidth
+                  variant="standard"
+                  value={presentation.title}
+              />
+              </DialogContent>
+              <DialogActions>
+                <Button onClick={handleEditClose}>Cancel</Button>
+                <Button type="submit" >Submit</Button>
+              </DialogActions>
+          </Dialog>
+          <Dialog
+            open={open}
+            onClose={handleClose}
+            aria-labelledby="alert-dialog-title"
+            aria-describedby="alert-dialog-description"
+          >
+            <DialogTitle id="alert-dialog-title">
+              {'Delete this presentation'}
+            </DialogTitle>
+            <DialogContent>
+              <DialogContentText id="alert-dialog-description">
+                Are you sure?
+              </DialogContentText>
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={handleClose}>No</Button>
+              <Button onClick={deletePresentation} autoFocus>Yes</Button>
+            </DialogActions>
+          </Dialog>
+          <Arrows leftSlide={leftSlide} rightSlide={rightSlide}/>
+          <Button variant="outlined" color="error" onClick={handleClickOpen}>Delete presentation</Button>
+          <Button onClick={handleBack} variant='text'> Back</Button>
+        </BackDelete>
       </Title>
       <Container>
         <SlideList>
@@ -189,8 +194,7 @@ const PresentationPage = ({ removeToken }) => {
           </Content>
         )}
       </Container>
-      </div>
-    </>
+    </div>
   );
 };
 
@@ -220,6 +224,7 @@ const Tools = styled.div`
 const BackDelete = styled.div`
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   margin-left: auto;
   width: auto;
   padding-right: 20px;
