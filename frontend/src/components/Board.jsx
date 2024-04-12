@@ -48,7 +48,7 @@ const Board = () => {
           <Box sx={{ height: '100%', transform: 'translateZ(0px)', flexGrow: 1, padding: '20px' }}>
               <div style={{ display: 'flex', gap: '20px', margin: '20px', width: '100vw', flexWrap: 'wrap' }}>
                   <React.Fragment>
-                      <Button variant="outlined" onClick={handleClickOpen} sx={{ maxWidth: 300, minHeight: 150, border: '2px solid black' }}>
+                      <Button variant="outlined" onClick={handleClickOpen} sx={{ minWidth: 300, minHeight: 150, border: '2px solid black' }}>
                           Create new presentation
                       </Button>
                       <Dialog

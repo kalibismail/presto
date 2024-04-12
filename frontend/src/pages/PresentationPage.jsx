@@ -99,15 +99,13 @@ const PresentationPage = ({ removeToken }) => {
       <div onKeyDown={handleKeyDown}>
       <NavBar name={'Presentation'} removeToken={removeToken} />
       <Title >
-        <label>{title}</label>
-        <Button onClick={addSlide} variant='text'> Add slides</Button>
-        <Button onClick={handleBack} variant='text'> Back</Button>
-        <Button variant="outlined" onClick={handleClickOpen}>
-        Delete presentation
-      </Button>
+        <label><h1>{title}</h1></label>
       <Button variant="outlined" onClick={handleClickEditOpen} sx={{ maxWidth: 300, minHeight: 150, border: '2px solid black' }}>
           Edit title
       </Button>
+      <Button onClick={addSlide} variant='text'> Add slides</Button>
+      <Tools></Tools>
+      <BackDelete>
       <Dialog
           open={editOpen}
           onClose={handleClose}
@@ -141,26 +139,29 @@ const PresentationPage = ({ removeToken }) => {
           <Button onClick={handleEditClose}>Cancel</Button>
           <Button type="submit" >Submit</Button>
           </DialogActions>
-      </Dialog>
-      <Dialog
-        open={open}
-        onClose={handleClose}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-      >
-        <DialogTitle id="alert-dialog-title">
-          {'Delete this presentation'}
-        </DialogTitle>
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description">
-            Are you sure?
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose}>No</Button>
-          <Button onClick={deletePresentation} autoFocus>Yes</Button>
-        </DialogActions>
-      </Dialog>
+        </Dialog>
+        <Dialog
+          open={open}
+          onClose={handleClose}
+          aria-labelledby="alert-dialog-title"
+          aria-describedby="alert-dialog-description"
+        >
+          <DialogTitle id="alert-dialog-title">
+            {'Delete this presentation'}
+          </DialogTitle>
+          <DialogContent>
+            <DialogContentText id="alert-dialog-description">
+              Are you sure?
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={handleClose}>No</Button>
+            <Button onClick={deletePresentation} autoFocus>Yes</Button>
+          </DialogActions>
+        </Dialog>
+        <Button variant="outlined" color="error" onClick={handleClickOpen}>Delete presentation</Button>
+        <Button onClick={handleBack} variant='text'> Back</Button>
+      </BackDelete>
       </Title>
       <Container>
         <SlideList>
@@ -186,12 +187,28 @@ const Container = styled.div`
   gap: 10px;
   padding: 10px;
   background-color: black;
+  height: 84vh;
 `;
 
 const Title = styled.div`
-  padding-left: 10px;
+  padding: 5px;
+  padding-left: 20px;
   border: none;
   outline: none;
+  display: flex;
+`;
+
+const Tools = styled.div`
+  display: flex;
+  gap: 10px;
+`
+
+const BackDelete = styled.div`
+  display: flex;            // Keeps inner items aligned as needed
+  justify-content: flex-end;  // Aligns children to the right
+  margin-left: auto;       // Pushes the div itself to the right
+  width: auto;             // Adjust width as necessary
+  padding-right: 20px;
 `;
 
 const SlideList = styled.div`
@@ -199,9 +216,13 @@ const SlideList = styled.div`
   flex-direction: column;
   gap: 20px;
   padding: 10px;
+  overflow: auto;
+  background-color: white;
+  height: 90%;
 `;
 
 const ListElement = styled.div`
+  flex-shrink: 0;
   width: 200px;
   height: 150px;
   background-color: pink;
