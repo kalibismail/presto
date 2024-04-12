@@ -36,6 +36,11 @@ const RegisterPage = ({ storeToken }) => {
   // compare password with cpassword
   // pop up error msg
   const register = async (e) => {
+    if (email === '' || name === '' || password === '') {
+      setErrorMsg('Fileds cannot be empty!');
+      return;
+    }
+
     try {
       e.preventDefault();
       const response = await axios.post(URL, {
@@ -69,7 +74,7 @@ const RegisterPage = ({ storeToken }) => {
     <Form.Label style={{ position: 'relative', height: '5vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>Confirm Password { popup && <Form.Text style={ { color: 'red' } }>{popup}</Form.Text> }</Form.Label>
     <Form.Control type="password" placeholder="Password" onChange={handleCpassword}/>
   </Form.Group>
-  <div>{ errorMsg && <Form.Text style={{ width: 'calc(100% - 7vh)', display: 'flex', height: '5vh', alignItems: 'center' }}>{errorMsg}</Form.Text> }</div>
+  <div>{ errorMsg && <Form.Text style={{ width: 'calc(100% - 7vh)', display: 'flex', height: '3vh', alignItems: 'center' }}>{errorMsg}</Form.Text> }</div>
   <Button variant="primary" type="submit" style={{ width: 'calc(100% - 7vh)', height: '5vh' }}>Register</Button>
   <Button onClick={() => navigate('/login')} variant="secondary" type="button" style={{ width: 'calc(100% - 7vh)', height: '5vh', marginTop: '4vh', background: '#F56476' }}> Login</Button>
 </Form>

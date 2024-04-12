@@ -40,7 +40,8 @@ function App () {
         <PresentationsProvider>
           {renderRoutes()}
         </PresentationsProvider>
-          ) : (
+          )
+        : (
         <Routes>
           <Route path="*" element={<Navigate replace to="/login" />} />
           <Route path="/login" element={<LoginPage storeToken={storeToken} />} />
