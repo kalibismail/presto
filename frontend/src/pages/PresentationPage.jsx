@@ -15,6 +15,7 @@ import ImageButton from '../components/ImageButton';
 import VideoButton from '../components/VideoButton';
 import CodeBloack from '../components/CodeBloack';
 import Arrows from '../components/Arrows';
+import Slide from '../components/Slide';
 
 const PresentationPage = ({ removeToken }) => {
   const { presentationId } = useParams();
@@ -36,6 +37,14 @@ const PresentationPage = ({ removeToken }) => {
     setPresentations(newPresentations)
     focusDiv()
   }, [presentation])
+
+  useEffect(() => {
+    const newPresentation = { ...presentation }
+    newPresentation.slides = slides
+    const now = new Date()
+    newPresentation.modifiedAt = now.toISOString()
+    setPresentation(newPresentation)
+  }, [slides])
 
   useEffect(() => {
     if (!slides.length) {
@@ -64,15 +73,16 @@ const PresentationPage = ({ removeToken }) => {
       slide_no: count,
       elements: {},
     }
-    const newSlides = [...slides, newSlide]
     setCount(count + 1);
     setSlides([...slides, newSlide]);
-    const newPresentation = { ...presentation }
-    newPresentation.slides = newSlides
-    const now = new Date()
-    newPresentation.modifiedAt = now.toISOString()
-    setPresentation(newPresentation)
   };
+
+  const editSlide = (slide) => {
+    const index = slides.indexOf(slides.filter(s => s.slide_no === slide.slide_no)[0])
+    const newSlides = [...slides]
+    newSlides[index] = slide
+    setSlides(newSlides)
+  }
 
   const deletePresentation = () => {
     console.log('deleting presentation')
@@ -218,9 +228,9 @@ const PresentationPage = ({ removeToken }) => {
         </SlideList>
         {
           slides.length > 0 &&
-          <Content>
+          <Slide editSlide={editSlide} slide={slides[selectedSlideIndex]}>
             Content for slides {slides[selectedSlideIndex].slide_no}
-          </Content>
+          </Slide>
         }
       </Container>
     </div>
@@ -282,9 +292,5 @@ const ListElement = styled.div`
     background-color: lightblue;  // Change to lightblue when hovered
   }
 `;
-const Content = styled.div`
-  width: 100%;
-  background-color: white;
-`
 
 export default PresentationPage;
