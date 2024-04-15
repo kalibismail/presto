@@ -196,7 +196,8 @@ const PresentationPage = ({ removeToken }) => {
               <Button onClick={deletePresentation} autoFocus>Yes</Button>
             </DialogActions>
           </Dialog>
-          <Arrows leftSlide={leftSlide} rightSlide={rightSlide}/>
+          <Arrows direction={'left'} leftSlide={leftSlide} hidden={selectedSlideIndex === 0}/>
+          <Arrows direction={'right'} rightSlide={rightSlide} hidden={selectedSlideIndex === slides.length - 1}/>
           <Button variant="outlined" color="error" onClick={handleClickOpen}>Delete presentation</Button>
           <Button onClick={handleBack} variant='text'> Back</Button>
         </BackDelete>

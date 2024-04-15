@@ -2,17 +2,34 @@ import React from 'react';
 import { FaLongArrowAltLeft, FaLongArrowAltRight } from 'react-icons/fa';
 import styled from 'styled-components';
 
-const Arrows = ({ leftSlide, rightSlide }) => {
-  return (
-    <>
-      <ArrowDiv onClick={leftSlide} style={{ cursor: 'pointer' }}>
-        <FaLongArrowAltLeft/>
-      </ArrowDiv>
-      <ArrowDiv onClick={rightSlide} style={{ cursor: 'pointer' }}>
-        <FaLongArrowAltRight/>
-      </ArrowDiv>
-    </>
-  )
+const Arrows = ({ direction, leftSlide, rightSlide, hidden }) => {
+  if (direction === 'left') {
+    return (
+      <>
+        {
+          hidden
+            ? <EmptyArrowDiv>
+            </EmptyArrowDiv>
+            : <ArrowDiv onClick={leftSlide} style={{ cursor: 'pointer' }}>
+              <FaLongArrowAltLeft/>
+            </ArrowDiv>
+        }
+      </>
+    )
+  } else if (direction === 'right') {
+    return (
+      <>
+        {
+          hidden
+            ? <EmptyArrowDiv>
+            </EmptyArrowDiv>
+            : <ArrowDiv onClick={rightSlide} style={{ cursor: 'pointer' }}>
+              <FaLongArrowAltRight/>
+            </ArrowDiv>
+        }
+      </>
+    )
+  }
 }
 
 const ArrowDiv = styled.div`
@@ -25,4 +42,10 @@ const ArrowDiv = styled.div`
   border: 1px solid black;
   margin: 2px;
 `
+const EmptyArrowDiv = styled.div`
+height: 50px;
+width: 50px;
+margin: 2px;
+`
+
 export default Arrows
