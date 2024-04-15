@@ -42,7 +42,9 @@ const LoginPage = ({ storeToken }) => {
           <Form.Label style={{ height: '7vh', display: 'flex', alignItems: 'center' }}>Password</Form.Label>
           <Form.Control onChange={handlePasswordChange} type="password" placeholder="Password" style={{ height: '7vh' }} />
         </Form.Group>
-        <div style={{ width: 'calc(100% - 7vh)', display: 'flex', height: '7vh', alignItems: 'center' }}>{ errorMsg && <Form.Text style={ { color: 'red' } }>{errorMsg}</Form.Text> }</div>
+        <Form.Group style={{ width: 'calc(100% - 7vh)', display: 'flex', height: '7vh', alignItems: 'center' }}>
+          <Form.Text style={ { color: '#F56476' } }>{errorMsg}</Form.Text>
+        </Form.Group>
         <Button variant="primary" type="submit" style={{ width: 'calc(100% - 7vh)', height: '7vh' }}>
           Submit
         </Button>

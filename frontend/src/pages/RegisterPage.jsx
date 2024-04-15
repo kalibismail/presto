@@ -36,13 +36,13 @@ const RegisterPage = ({ storeToken }) => {
   // compare password with cpassword
   // pop up error msg
   const register = async (e) => {
+    e.preventDefault()
     if (email === '' || name === '' || password === '') {
-      setErrorMsg('Fileds cannot be empty!');
+      setErrorMsg('Fields cannot be empty!');
       return;
     }
 
     try {
-      e.preventDefault();
       const response = await axios.post(URL, {
         email,
         name,
@@ -55,30 +55,42 @@ const RegisterPage = ({ storeToken }) => {
     }
   };
 
-  return <div style={ { height: '100vh', display: 'flex', justifyContent: 'center', color: '#333333' } }>
-    <Form onSubmit={ register } style={{ width: '75%', minWidth: '300px', maxWidth: '600px', margin: '7vh 0', background: '#BDC4A7', borderRadius: '3vh', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-    <div style={{ height: '14vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><h1>Register</h1></div>
-  <Form.Group className="mb-3" style={{ width: 'calc(100% - 7vh)', flex: 'flex', justifyContent: 'center' }}>
-    <Form.Label style={{ position: 'relative', height: '6vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>Email address</Form.Label>
-    <Form.Control type="email" placeholder="Enter email" onChange={handleEmail}/>
-  </Form.Group>
-  <Form.Group className="mb-3" style={{ width: 'calc(100% - 7vh)', flex: 'flex', justifyContent: 'center' }}>
-    <Form.Label style={{ position: 'relative', height: '5vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>Name</Form.Label>
-    <Form.Control type="text" placeholder="Enter enter" onChange={handleName}/>
-  </Form.Group>
-  <Form.Group className="mb-3" style={{ width: 'calc(100% - 7vh)', flex: 'flex', justifyContent: 'center' }}>
-    <Form.Label style={{ position: 'relative', height: '5vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>Password</Form.Label>
-    <Form.Control type="password" placeholder="Password" onChange={handlePassword}/>
-  </Form.Group>
-  <Form.Group className="mb-3" style={{ width: 'calc(100% - 7vh)', flex: 'flex', justifyContent: 'center' }}>
-    <Form.Label style={{ position: 'relative', height: '5vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>Confirm Password { popup && <Form.Text style={ { color: 'red' } }>{popup}</Form.Text> }</Form.Label>
-    <Form.Control type="password" placeholder="Password" onChange={handleCpassword}/>
-  </Form.Group>
-  <div>{ errorMsg && <Form.Text style={{ width: 'calc(100% - 7vh)', display: 'flex', height: '3vh', alignItems: 'center' }}>{errorMsg}</Form.Text> }</div>
-  <Button variant="primary" type="submit" style={{ width: 'calc(100% - 7vh)', height: '5vh' }}>Register</Button>
-  <Button onClick={() => navigate('/login')} variant="secondary" type="button" style={{ width: 'calc(100% - 7vh)', height: '5vh', marginTop: '4vh', background: '#F56476' }}> Login</Button>
-</Form>
-</div>
+  return (
+    <div style={ { height: '100vh', display: 'flex', justifyContent: 'center', color: '#333333' } }>
+      <Form onSubmit={ register } style={{ width: '75%', minWidth: '300px', maxWidth: '600px', margin: '7vh 0', background: '#BDC4A7', borderRadius: '3vh', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <Form.Group style={{ height: '14vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Form.Label><h1 style={{ margin: '0' }}>Register</h1></Form.Label>
+        </Form.Group>
+        <Form.Group style={{ width: 'calc(100% - 7vh)' }}>
+          <Form.Label style={{ position: 'relative', height: '4vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>
+            Email address
+          </Form.Label>
+          <Form.Control type="email" placeholder="Enter email" onChange={handleEmail} style={{ height: '7vh' }}/>
+      </Form.Group>
+      <Form.Group style={{ width: 'calc(100% - 7vh)' }}>
+        <Form.Label style={{ position: 'relative', height: '4vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>
+          Name
+        </Form.Label>
+        <Form.Control type="text" placeholder="Enter enter" onChange={handleName} style={{ height: '7vh' }}/>
+      </Form.Group>
+      <Form.Group style={{ width: 'calc(100% - 7vh)' }}>
+        <Form.Label style={{ position: 'relative', height: '4vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>
+          Password
+        </Form.Label>
+        <Form.Control type="password" placeholder="Password" onChange={handlePassword} style={{ height: '7vh' }}/>
+      </Form.Group>
+      <Form.Group style={{ width: 'calc(100% - 7vh)' }}>
+        <Form.Label style={{ position: 'relative', height: '4vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>Confirm Password { popup && <Form.Text style={ { color: 'red' } }>{popup}</Form.Text> }</Form.Label>
+        <Form.Control type="password" placeholder="Password" onChange={handleCpassword} style={{ height: '7vh' }}/>
+      </Form.Group>
+      <Form.Group style={{ width: 'calc(100% - 7vh)', height: '6vh', display: 'flex', alignItems: 'center' }}>
+        <Form.Text className='mt-0' style={{ color: '#F56476' }}>{errorMsg}</Form.Text>
+      </Form.Group>
+      <Button variant="primary" type="submit" style={{ width: 'calc(100% - 7vh)', height: '7vh' }}>Register</Button>
+      <Button onClick={() => navigate('/login')} variant="secondary" type="button" style={{ width: 'calc(100% - 7vh)', height: '7vh', marginTop: '3vh', background: '#F56476' }}> Login</Button>
+    </Form>
+    </div>
+  )
 }
 
 export default RegisterPage;
