@@ -81,14 +81,22 @@ const PresentationPage = ({ removeToken }) => {
     navigate('/dashboard')
   }
 
+  const canLeft = () => {
+    return selectedSlideIndex !== 0
+  }
+
   const leftSlide = () => {
-    if (selectedSlideIndex !== 0) {
+    if (canLeft()) {
       setSelectedSlideIndex(selectedSlideIndex - 1)
     }
   }
 
+  const canRight = () => {
+    return selectedSlideIndex !== slides.length - 1
+  }
+
   const rightSlide = () => {
-    if (selectedSlideIndex !== slides.length - 1) {
+    if (canRight()) {
       setSelectedSlideIndex(selectedSlideIndex + 1)
     }
   }
@@ -196,8 +204,8 @@ const PresentationPage = ({ removeToken }) => {
               <Button onClick={deletePresentation} autoFocus>Yes</Button>
             </DialogActions>
           </Dialog>
-          <Arrows direction={'left'} leftSlide={leftSlide} hidden={selectedSlideIndex === 0}/>
-          <Arrows direction={'right'} rightSlide={rightSlide} hidden={selectedSlideIndex === slides.length - 1}/>
+          <Arrows direction={'left'} leftSlide={leftSlide} hidden={!canLeft()}/>
+          <Arrows direction={'right'} rightSlide={rightSlide} hidden={!canRight()}/>
           <Button variant="outlined" color="error" onClick={handleClickOpen}>Delete presentation</Button>
           <Button onClick={handleBack} variant='text'> Back</Button>
         </BackDelete>
