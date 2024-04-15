@@ -34,6 +34,7 @@ const PresentationPage = ({ removeToken }) => {
     const index = newPresentations.indexOf(newPresentations.filter(p => p.id === Number(presentationId))[0])
     newPresentations[index] = presentation
     setPresentations(newPresentations)
+    focusDiv()
   }, [presentation])
 
   useEffect(() => {
@@ -43,9 +44,7 @@ const PresentationPage = ({ removeToken }) => {
   }, [])
 
   useEffect(() => {
-    if (editOpen === false && divRef.current) {
-      divRef.current.focus()
-    }
+    focusDiv()
   }, [editOpen])
 
   useEffect(() => {
@@ -53,6 +52,12 @@ const PresentationPage = ({ removeToken }) => {
     newPresentation.title = title
     setPresentation(newPresentation)
   }, [title])
+
+  const focusDiv = () => {
+    if (editOpen === false && divRef.current) {
+      divRef.current.focus()
+    }
+  }
 
   const addSlide = () => {
     const newSlide = {
