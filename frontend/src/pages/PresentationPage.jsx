@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import NavBar from '../components/Nav';
 import styled from 'styled-components';
@@ -23,10 +23,11 @@ const PresentationPage = ({ removeToken }) => {
   const [slides, setSlides] = useState(presentation.slides);
   const [count, setCount] = useState(slides.length);
   const [title, setTitle] = useState(presentation.title);
-  const [selectedSlideIndex, setSelectedSlideIndex] = useState(null);
+  const [selectedSlideIndex, setSelectedSlideIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const navigate = useNavigate();
+  const divRef = useRef(null);
 
   useEffect(() => {
     const newPresentations = [...presentations]
@@ -39,8 +40,13 @@ const PresentationPage = ({ removeToken }) => {
     if (!slides.length) {
       addSlide()
     }
-    setSelectedSlideIndex(0)
   }, [])
+
+  useEffect(() => {
+    if (editOpen === false && divRef.current) {
+      divRef.current.focus()
+    }
+  }, [editOpen])
 
   useEffect(() => {
     const newPresentation = { ...presentation }
@@ -83,7 +89,9 @@ const PresentationPage = ({ removeToken }) => {
   }
 
   const handleKeyDown = (event) => {
-    console.log(event.key)
+    if (event.target.tagName !== 'DIV') {
+      return
+    }
     if (event.key === 'ArrowLeft') {
       leftSlide()
     } else if (event.key === 'ArrowRight') {
@@ -116,7 +124,7 @@ const PresentationPage = ({ removeToken }) => {
   };
 
   return (
-    <div onKeyDown={e => handleKeyDown(e)}>
+    <div tabIndex={0} ref={divRef} onKeyDown={handleKeyDown}>
       <NavBar name={'Presentation'} removeToken={removeToken} />
       <Title >
         <label><h1>{title}</h1></label>
@@ -134,16 +142,14 @@ const PresentationPage = ({ removeToken }) => {
           <Dialog
               open={editOpen}
               onClose={handleClose}
-              PaperProps={{
-                component: 'form',
-                onSubmit: (event) => {
-                  event.preventDefault();
-                  const formData = new FormData(event.currentTarget);
-                  const formJson = Object.fromEntries(formData.entries());
-                  const title = formJson.title;
-                  setTitle(title);
-                  handleEditClose();
-                },
+              component='form'
+              onSubmit={event => {
+                event.preventDefault();
+                const formData = new FormData(event.currentTarget);
+                const formJson = Object.fromEntries(formData.entries());
+                const title = formJson.title;
+                setTitle(title);
+                handleEditClose();
               }}
           >
             <DialogTitle>Change presentation title</DialogTitle>
@@ -158,7 +164,7 @@ const PresentationPage = ({ removeToken }) => {
                   type="text"
                   fullWidth
                   variant="standard"
-                  value={presentation.title}
+                  defaultValue={title}
               />
               </DialogContent>
               <DialogActions>
@@ -192,16 +198,14 @@ const PresentationPage = ({ removeToken }) => {
       </Title>
       <Container>
         <SlideList>
-          {slides.length > 0 && slides.map((slides, index) => {
-            return <ListElement key={index} onClick={() => displaySlideContent(index)} >{slides.slide_no}</ListElement>
+          {slides.length > 0 && slides.map((slide, index) => {
+            return <ListElement key={index} onClick={() => displaySlideContent(index)} >{slide.slide_no}</ListElement>
           })}
         </SlideList>
 
-        {selectedSlideIndex !== null && (
-          <Content>
-            Content for slides {slides[selectedSlideIndex].slide_no}
-          </Content>
-        )}
+        <Content>
+          Content for slides {slides[selectedSlideIndex].slide_no}
+        </Content>
       </Container>
     </div>
   );
