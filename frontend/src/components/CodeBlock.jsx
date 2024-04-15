@@ -8,7 +8,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import TextField from '@mui/material/TextField';
 
-const CodeBloack = () => {
+const CodeBlock = () => {
   const [open, setOpen] = useState(false);
   const handleOpen = () => {
     setOpen(true);
@@ -81,4 +81,4 @@ const ToolElement = styled.div`
   text-align: center;
   padding: 10px;
 `
-export default CodeBloack;
+export default CodeBlock;

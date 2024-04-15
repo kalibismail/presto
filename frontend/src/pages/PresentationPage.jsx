@@ -13,7 +13,7 @@ import { PresentationsContext } from '../PresentationsContext';
 import TextButton from '../components/TextButton';
 import ImageButton from '../components/ImageButton';
 import VideoButton from '../components/VideoButton';
-import CodeBloack from '../components/CodeBloack';
+import CodeBlock from '../components/CodeBlock';
 import Arrows from '../components/Arrows';
 import Slide from '../components/Slide';
 
@@ -158,7 +158,7 @@ const PresentationPage = ({ removeToken }) => {
         <Tools>
         <TextButton></TextButton>
         <ImageButton></ImageButton>
-        <CodeBloack></CodeBloack>
+        <CodeBlock></CodeBlock>
         <VideoButton></VideoButton>
       </Tools>
         <BackDelete>
