@@ -22,7 +22,6 @@ const PresentationPage = ({ removeToken }) => {
   const { presentations, setPresentations } = useContext(PresentationsContext);
   const [presentation, setPresentation] = useState(presentations.filter(p => p.id === Number(presentationId))[0])
   const [slides, setSlides] = useState(presentation.slides);
-  const [count, setCount] = useState(slides.length);
   const [title, setTitle] = useState(presentation.title);
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(0);
   const [open, setOpen] = useState(false);
@@ -70,12 +69,46 @@ const PresentationPage = ({ removeToken }) => {
 
   const addSlide = () => {
     const newSlide = {
-      slide_no: count,
+      slide_no: slides.length,
       elements: {},
     }
-    setCount(count + 1);
     setSlides([...slides, newSlide]);
   };
+
+  const deleteSlide = () => {
+    if (slides.length > 1) {
+      let newSlides = [...slides]
+      console.log(slides)
+      if (selectedSlideIndex === 0) {
+        newSlides.shift()
+        newSlides = newSlides.map(slide => {
+          return {
+            ...slide,
+            slide_no: slide.slide_no - 1
+          }
+        })
+      } else {
+        newSlides = newSlides.filter(slide => slide.slide_no !== selectedSlideIndex)
+        newSlides = newSlides.map(slide => {
+          if (slide.slide_no > selectedSlideIndex) {
+            return {
+              ...slide,
+              slide_no: slide.slide_no - 1
+            }
+          }
+          return {
+            ...slide
+          }
+        })
+        if (selectedSlideIndex === newSlides.length) {
+          setSelectedSlideIndex(selectedSlideIndex - 1)
+        }
+      }
+      setSlides(newSlides)
+    } else {
+      alert('Error: Cannot delete the last slide. Maybe try deleting the presentation instead.')
+    }
+  }
 
   const editSlide = (slide) => {
     const index = slides.indexOf(slides.filter(s => s.slide_no === slide.slide_no)[0])
@@ -122,7 +155,7 @@ const PresentationPage = ({ removeToken }) => {
     }
   };
 
-  const handleBack = (event) => {
+  const handleBack = () => {
     navigate('/dashboard')
   };
 
@@ -155,6 +188,7 @@ const PresentationPage = ({ removeToken }) => {
             Edit title
         </Button>
         <Button onClick={addSlide} variant='text'> Add slides</Button>
+        <Button onClick={deleteSlide} variant='text'>Delete slide</Button>
         <Tools>
         <TextButton></TextButton>
         <ImageButton></ImageButton>
@@ -273,7 +307,7 @@ const BackDelete = styled.div`
 const SlideList = styled.div`
   display: flex;
   overflow-y: auto;
-  min-width: 200px;
+  min-width: 225px;
   align-items: center;
   flex-direction: column;
   gap: 10px;

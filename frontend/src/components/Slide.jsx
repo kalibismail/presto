@@ -2,7 +2,6 @@ import React from 'react';
 import styled from 'styled-components';
 
 const Slide = ({ slide, editSlide }) => {
-  console.log(slide)
   return (
     <Content>
       content for slide {slide.slide_no}
