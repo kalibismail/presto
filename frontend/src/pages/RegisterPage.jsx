@@ -1,16 +1,16 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
-import React from 'react';
+import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 
 const RegisterPage = ({ storeToken }) => {
-  const [email, setEmail] = React.useState('');
-  const [name, setName] = React.useState('');
-  const [password, setPassword] = React.useState('');
-  const [popup, setPopup] = React.useState(null);
-  const [errorMsg, setErrorMsg] = React.useState(null);
+  const [email, setEmail] = useState('');
+  const [name, setName] = useState('');
+  const [password, setPassword] = useState('');
+  const [cPassword, setCPassword] = useState('')
+  const [errorMsg, setErrorMsg] = useState(null);
   const navigate = useNavigate();
   const URL = 'http://localhost:5005/admin/auth/register';
 
@@ -26,11 +26,7 @@ const RegisterPage = ({ storeToken }) => {
   };
 
   const handleCpassword = (e) => {
-    if (e.target.value !== password) {
-      setPopup("password doesn't match");
-    } else {
-      setPopup(null);
-    }
+    setCPassword(e.target.value)
   };
 
   // compare password with cpassword
@@ -40,8 +36,10 @@ const RegisterPage = ({ storeToken }) => {
     if (email === '' || name === '' || password === '') {
       setErrorMsg('Fields cannot be empty!');
       return;
+    } else if (cPassword !== password) {
+      alert('Error: passwords do not match. Please re-enter both password and confirm password so that both are the same')
+      return;
     }
-
     try {
       const response = await axios.post(URL, {
         email,
@@ -80,7 +78,7 @@ const RegisterPage = ({ storeToken }) => {
         <Form.Control type="password" placeholder="Password" onChange={handlePassword} style={{ height: '7vh' }}/>
       </Form.Group>
       <Form.Group style={{ width: 'calc(100% - 7vh)' }}>
-        <Form.Label style={{ position: 'relative', height: '4vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>Confirm Password { popup && <Form.Text style={ { color: 'red' } }>{popup}</Form.Text> }</Form.Label>
+        <Form.Label style={{ position: 'relative', height: '4vh', margin: 'auto', display: 'flex', alignItems: 'center' }}>Confirm Password</Form.Label>
         <Form.Control type="password" placeholder="Password" onChange={handleCpassword} style={{ height: '7vh' }}/>
       </Form.Group>
       <Form.Group style={{ width: 'calc(100% - 7vh)', height: '6vh', display: 'flex', alignItems: 'center' }}>
