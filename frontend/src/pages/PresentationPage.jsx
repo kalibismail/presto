@@ -179,21 +179,25 @@ const PresentationPage = ({ removeToken }) => {
     setEditOpen(false);
   };
 
+  const createBlock = (rows, cols, text, fontSize, color) => {
+    console.log(rows, cols, text, fontSize, color);
+  }
+
   return (
     <div tabIndex={0} ref={divRef} onKeyDown={handleKeyDown}>
       <NavBar name={'Presentation'} removeToken={removeToken} />
       <Title >
         <label><h1>{title}</h1></label>
-        <Button variant="outlined" onClick={handleClickEditOpen} sx={{ maxWidth: 300, minHeight: 150, border: '2px solid black' }}>
+        <Button variant='outlined' onClick={handleClickEditOpen} sx={{ maxWidth: 300, minHeight: 150, border: '2px solid black' }}>
             Edit title
         </Button>
         <Button onClick={addSlide} variant='text'> Add slides</Button>
         <Button onClick={deleteSlide} variant='text'>Delete slide</Button>
         <Tools>
-        <TextButton></TextButton>
-        <ImageButton></ImageButton>
-        <CodeBlock></CodeBlock>
-        <VideoButton></VideoButton>
+        <TextButton createBlock={createBlock}></TextButton>
+        <ImageButton createBlock={createBlock}></ImageButton>
+        <CodeBlock createBlock={createBlock}></CodeBlock>
+        <VideoButton createBlock={createBlock}></VideoButton>
       </Tools>
         <BackDelete>
           <Dialog
@@ -214,32 +218,32 @@ const PresentationPage = ({ removeToken }) => {
               <TextField
                   autoFocus
                   required
-                  margin="dense"
-                  id="name"
-                  name="title"
-                  label="Title"
-                  type="text"
+                  margin='dense'
+                  id='name'
+                  name='title'
+                  label='Title'
+                  type='text'
                   fullWidth
-                  variant="standard"
+                  variant='standard'
                   defaultValue={title}
               />
               </DialogContent>
               <DialogActions>
                 <Button onClick={handleEditClose}>Cancel</Button>
-                <Button type="submit" >Submit</Button>
+                <Button type='submit' >Submit</Button>
               </DialogActions>
           </Dialog>
           <Dialog
             open={open}
             onClose={handleClose}
-            aria-labelledby="alert-dialog-title"
-            aria-describedby="alert-dialog-description"
+            aria-labelledby='alert-dialog-title'
+            aria-describedby='alert-dialog-description'
           >
-            <DialogTitle id="alert-dialog-title">
+            <DialogTitle id='alert-dialog-title'>
               {'Delete this presentation'}
             </DialogTitle>
             <DialogContent>
-              <DialogContentText id="alert-dialog-description">
+              <DialogContentText id='alert-dialog-description'>
                 Are you sure?
               </DialogContentText>
             </DialogContent>
@@ -250,7 +254,7 @@ const PresentationPage = ({ removeToken }) => {
           </Dialog>
           <Arrows direction={'left'} leftSlide={leftSlide} hidden={!canLeft()}/>
           <Arrows direction={'right'} rightSlide={rightSlide} hidden={!canRight()}/>
-          <Button variant="outlined" color="error" onClick={handleClickOpen}>Delete presentation</Button>
+          <Button variant='outlined' color='error' onClick={handleClickOpen}>Delete presentation</Button>
           <Button onClick={handleBack} variant='text'> Back</Button>
         </BackDelete>
       </Title>
@@ -264,6 +268,7 @@ const PresentationPage = ({ removeToken }) => {
           slides.length > 0 &&
           <Slide editSlide={editSlide} slide={slides[selectedSlideIndex]}>
             Content for slides {slides[selectedSlideIndex].slide_no}
+
           </Slide>
         }
       </Container>
@@ -278,7 +283,6 @@ const Container = styled.div`
   height: calc(100vh - 66px - 48px);
   gap: 10px;
   padding: 10px;
-  background-color: black;
 `;
 
 const Title = styled.div`
@@ -319,11 +323,11 @@ const ListElement = styled.div`
   height: 150px;
   flex-shrink: 0;
   background-color: pink;
-  transition: background-color 0.3s ease;  // Smooth transition for the background color change
-  cursor: pointer;  // Changes the cursor to a pointer when the mouse hovers over this element
+  transition: background-color 0.3s ease;
+  cursor: pointer;
 
   &:hover {
-    background-color: lightblue;  // Change to lightblue when hovered
+    background-color: lightblue;
   }
 `;
 

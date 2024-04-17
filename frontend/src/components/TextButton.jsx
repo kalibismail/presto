@@ -8,7 +8,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import TextField from '@mui/material/TextField';
 
-const TextButton = () => {
+const TextButton = ({ createBlock }) => {
   const [open, setOpen] = useState(false);
   const handleOpen = () => {
     setOpen(true);
@@ -28,8 +28,14 @@ const TextButton = () => {
           component: 'form',
           onSubmit: (event) => {
             event.preventDefault();
-            // const formData = new FormData(event.currentTarget);
-            // const formJson = Object.fromEntries(formData.entries());
+            const formData = new FormData(event.currentTarget);
+            const formJson = Object.fromEntries(formData.entries());
+            const rows = parseInt(formJson.rows);
+            const cols = parseInt(formJson.cols);
+            const text = formJson.content;
+            const fontSize = parseInt(formJson.fontSize);
+            const color = formJson.color;
+            createBlock(rows, cols, text, fontSize, color);
           },
         }}
     >
@@ -38,18 +44,28 @@ const TextButton = () => {
         <TextField
             required
             margin="dense"
-            id="size"
-            name="size"
-            label="Size"
-            type="text"
+            id="rows"
+            name="rows"
+            label="Rows (Only numbers)"
+            type="number"
             fullWidth
             variant="standard"
         />
         <TextField
             required
             margin="dense"
-            id="text"
-            name="text"
+            id="cols"
+            name="cols"
+            label="Cols (Only numbers)"
+            type="number"
+            fullWidth
+            variant="standard"
+        />
+        <TextField
+            required
+            margin="dense"
+            id="content"
+            name="content"
             label="Text"
             type="text"
             fullWidth
@@ -58,10 +74,10 @@ const TextButton = () => {
         <TextField
             required
             margin="dense"
-            id="font-size"
-            name="font-size"
-            label="Font-size"
-            type="text"
+            id="fontSize"
+            name="fontSize"
+            label="Font-size (Only numbers))"
+            type="number"
             fullWidth
             variant="standard"
         />
