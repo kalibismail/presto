@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
 import { FaFileVideo } from 'react-icons/fa6';
 import Dialog from '@mui/material/Dialog';
 import Button from 'react-bootstrap/Button';
@@ -22,7 +21,7 @@ const VideoButton = () => {
 
   return (
       <>
-      <ToolElement onClick={handleOpen}><FaFileVideo/></ToolElement>
+      <FaFileVideo onClick={handleOpen}/>
       <Dialog
         open={open}
         onClose={handleClose}
@@ -68,10 +67,4 @@ const VideoButton = () => {
   )
 }
 
-const ToolElement = styled.div`
-  border: 2px solid grey;
-  border-radius: 15px;
-  text-align: center;
-  padding: 10px;
-`
 export default VideoButton;

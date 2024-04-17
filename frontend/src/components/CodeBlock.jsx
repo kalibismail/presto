@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
 import { VscCode } from 'react-icons/vsc';
 import Dialog from '@mui/material/Dialog';
 import Button from 'react-bootstrap/Button';
@@ -20,7 +19,7 @@ const CodeBlock = () => {
 
   return (
       <>
-      <ToolElement onClick={handleOpen}><VscCode/></ToolElement>
+      <VscCode onClick={handleOpen}/>
       <Dialog
         open={open}
         onClose={handleClose}
@@ -75,10 +74,4 @@ const CodeBlock = () => {
   )
 }
 
-const ToolElement = styled.div`
-  border: 2px solid grey;
-  border-radius: 15px;
-  text-align: center;
-  padding: 10px;
-`
 export default CodeBlock;

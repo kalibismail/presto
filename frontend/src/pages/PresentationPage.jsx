@@ -10,12 +10,9 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContentText from '@mui/material/DialogContentText';
 import TextField from '@mui/material/TextField';
 import { PresentationsContext } from '../PresentationsContext';
-import TextButton from '../components/TextButton';
-import ImageButton from '../components/ImageButton';
-import VideoButton from '../components/VideoButton';
-import CodeBlock from '../components/CodeBlock';
 import Arrows from '../components/Arrows';
 import Slide from '../components/Slide';
+import Tools from '../components/Tools';
 
 const PresentationPage = ({ removeToken }) => {
   const { presentationId } = useParams();
@@ -205,12 +202,6 @@ const PresentationPage = ({ removeToken }) => {
         </Button>
         <Button onClick={addSlide} variant='text'> Add slides</Button>
         <Button onClick={deleteSlide} variant='text'>Delete slide</Button>
-        <Tools>
-        <TextButton createBlock={createBlock}></TextButton>
-        <ImageButton createBlock={createBlock}></ImageButton>
-        <CodeBlock createBlock={createBlock}></CodeBlock>
-        <VideoButton createBlock={createBlock}></VideoButton>
-      </Tools>
         <BackDelete>
           <Dialog
               open={editOpen}
@@ -276,6 +267,7 @@ const PresentationPage = ({ removeToken }) => {
             return <ListElement key={index} onClick={() => displaySlideContent(index)} >{slide.slide_no}</ListElement>
           })}
         </SlideList>
+
         {
           slides.length > 0 &&
           <Slide editSlide={editSlide} slide={slides[selectedSlideIndex]}>
@@ -283,6 +275,7 @@ const PresentationPage = ({ removeToken }) => {
 
           </Slide>
         }
+        <Tools createBlock={createBlock}></Tools>
       </Container>
     </div>
   );
@@ -305,12 +298,6 @@ const Title = styled.div`
   outline: none;
   display: flex;
 `;
-
-const Tools = styled.div`
-  margin-left: 20px;
-  display: flex;
-  gap: 10px;
-`
 
 const BackDelete = styled.div`
   display: flex;

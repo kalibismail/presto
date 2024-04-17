@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
 import { CiText } from 'react-icons/ci';
 import Dialog from '@mui/material/Dialog';
 import Button from 'react-bootstrap/Button';
@@ -20,7 +19,7 @@ const TextButton = ({ createBlock }) => {
 
   return (
       <>
-      <ToolElement onClick={handleOpen}><CiText/></ToolElement>
+      <CiText onClick={handleOpen}></CiText>
       <Dialog
         open={open}
         onClose={handleClose}
@@ -103,10 +102,4 @@ const TextButton = ({ createBlock }) => {
   )
 }
 
-const ToolElement = styled.div`
-  border: 2px solid grey;
-  border-radius: 15px;
-  text-align: center;
-  padding: 10px;
-`
 export default TextButton;
