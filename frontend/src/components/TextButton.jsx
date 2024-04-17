@@ -35,7 +35,9 @@ const TextButton = ({ createBlock }) => {
             const text = formJson.content;
             const fontSize = parseInt(formJson.fontSize);
             const color = formJson.color;
-            createBlock(rows, cols, text, fontSize, color);
+            const type = 'text'
+            const content = ''
+            createBlock(rows, cols, text, fontSize, color, type, content);
           },
         }}
     >
@@ -94,7 +96,7 @@ const TextButton = ({ createBlock }) => {
         </DialogContent>
         <DialogActions>
         <Button onClick={handleClose}>Cancel</Button>
-        <Button type="submit" onClick={handleOpen} >Submit</Button>
+        <Button type="submit" onClick={handleClose} >Submit</Button>
         </DialogActions>
       </Dialog>
       </>

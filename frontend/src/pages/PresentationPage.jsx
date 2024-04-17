@@ -70,7 +70,7 @@ const PresentationPage = ({ removeToken }) => {
   const addSlide = () => {
     const newSlide = {
       slide_no: slides.length,
-      elements: {},
+      elements: [],
     }
     setSlides([...slides, newSlide]);
   };
@@ -179,8 +179,20 @@ const PresentationPage = ({ removeToken }) => {
     setEditOpen(false);
   };
 
-  const createBlock = (rows, cols, text, fontSize, color) => {
+  const createBlock = (rows, cols, text, fontSize, color, type, content) => {
     console.log(rows, cols, text, fontSize, color);
+    const element = {
+      type,
+      content,
+      rows,
+      cols,
+      text,
+      fontSize,
+      color,
+    }
+    const newSlide = { ...slides[selectedSlideIndex] }
+    newSlide.elements.push(element)
+    editSlide(newSlide)
   }
 
   return (
@@ -283,6 +295,7 @@ const Container = styled.div`
   height: calc(100vh - 66px - 48px);
   gap: 10px;
   padding: 10px;
+  background-color: black;
 `;
 
 const Title = styled.div`
