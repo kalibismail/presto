@@ -22,12 +22,12 @@ const Board = () => {
     setPresentations([presentation, ...presentations])
   }
 
-  const addPresentation = (title) => {
+  const addPresentation = (title, desc) => {
     const now = new Date()
     const newPresentation = {
       id: presentations.length + 1,
       title,
-      desc: '',
+      desc,
       createdAt: now.toISOString(),
       modifiedAt: now.toISOString(),
       slides: [],
@@ -61,7 +61,8 @@ const Board = () => {
                               const formData = new FormData(event.currentTarget);
                               const formJson = Object.fromEntries(formData.entries());
                               const title = formJson.title;
-                              addPresentation(title);
+                              const desc = formJson.desc;
+                              addPresentation(title, desc);
                               handleClose();
                             },
                           }}
@@ -75,6 +76,15 @@ const Board = () => {
                               id="name"
                               name="title"
                               label="Title"
+                              type="text"
+                              fullWidth
+                              variant="standard"
+                          />
+                          <TextField
+                              margin="dense"
+                              id="name"
+                              name="desc"
+                              label="Description"
                               type="text"
                               fullWidth
                               variant="standard"
