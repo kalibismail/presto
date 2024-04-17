@@ -51,36 +51,8 @@ const Slide = ({ slide, editSlide }) => {
               transform: 'translate(150px, 100px)',
               width: '100px',
               height: '100px',
-              position: 'relative',
             }}>
-              <div style={{
-                left: '0px',
-                top: '0px',
-                width: '100%',
-                height: '100%'
-              }}
-                  >Targetdada
-              </div>
-      </div>
-
-      <div className='target target2'
-            onClick={handleBlockClick}
-            style={{
-              left: '0px',
-              top: '0px',
-              transform: 'translate(150px, 100px)',
-              width: '100px',
-              height: '100px',
-              position: 'relative',
-            }}>
-              <div style={{
-                left: '0px',
-                top: '0px',
-                width: '100%',
-                height: '100%'
-              }}
-                  >Targetdada
-              </div>
+            text
       </div>
       <Moveable
         target={'.target'}
@@ -114,31 +86,26 @@ const Slide = ({ slide, editSlide }) => {
           // setHeight(newHeight);
         }}
       />
-      </Content>
       <SlideNumberDisplay>{slide.slide_no}</SlideNumberDisplay>
+      </Content>
     </Container>
   )
 }
 
 const Container = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
   width: 100%;
   height: 100%;
+  background: white;
 `
 
 const Content = styled.div`
   width: 100%;
   height: 100%;
-  background: white;
-  transformOrigin: top left;
 `
 
 const SlideNumberDisplay = styled.div`
   height: 50px;
   width: 50px;
-  text-align: center;
   font-size: 1em;
   color: #333333;
 `

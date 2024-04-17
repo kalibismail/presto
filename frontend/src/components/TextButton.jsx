@@ -21,6 +21,7 @@ const TextButton = ({ createBlock }) => {
       <>
       <CiText onClick={handleOpen}></CiText>
       <Dialog
+        style={{ zIndex: 9999 }}
         open={open}
         onClose={handleClose}
         PaperProps={{
@@ -43,6 +44,7 @@ const TextButton = ({ createBlock }) => {
         <DialogTitle>Crate a Textfiled</DialogTitle>
         <DialogContent>
         <TextField
+            autoFocus
             required
             margin="dense"
             id="rows"

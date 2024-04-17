@@ -21,6 +21,7 @@ const CodeBlock = () => {
       <>
       <VscCode onClick={handleOpen}/>
       <Dialog
+        style={{ zIndex: 9999 }}
         open={open}
         onClose={handleClose}
         PaperProps={{
