@@ -44,7 +44,6 @@ const TextButton = ({ createBlock }) => {
         <DialogTitle>Crate a Textfiled</DialogTitle>
         <DialogContent>
         <TextField
-            autoFocus
             required
             margin="dense"
             id="rows"

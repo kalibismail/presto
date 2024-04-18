@@ -115,7 +115,7 @@ const PresentationPage = ({ removeToken }) => {
   }
 
   const deletePresentation = () => {
-    console.log('deleting presentation')
+    setOpen(false);
     const newPresentations = presentations.filter(p => p.id !== Number(presentationId));
     setPresentations(newPresentations);
     navigate('/dashboard')
@@ -202,41 +202,47 @@ const PresentationPage = ({ removeToken }) => {
         </Button>
         <Button onClick={addSlide} variant='text'> Add slides</Button>
         <Button onClick={deleteSlide} variant='text'>Delete slide</Button>
-        <BackDelete>
-          <Dialog
-              open={editOpen}
-              onClose={handleClose}
-              component='form'
-              onSubmit={event => {
+        <Dialog
+            style={{ zIndex: 9999 }}
+            open={editOpen}
+            onClose={handleEditClose}
+            PaperProps={{
+              component: 'form',
+              onSubmit: (event) => {
                 event.preventDefault();
                 const formData = new FormData(event.currentTarget);
                 const formJson = Object.fromEntries(formData.entries());
                 const title = formJson.title;
                 setTitle(title);
-                handleEditClose();
-              }}
-          >
-            <DialogTitle>Change presentation title</DialogTitle>
-            <DialogContent>
-              <TextField
-                  autoFocus
-                  required
-                  margin='dense'
-                  id='name'
-                  name='title'
-                  label='Title'
-                  type='text'
-                  fullWidth
-                  variant='standard'
-                  defaultValue={title}
-              />
-              </DialogContent>
-              <DialogActions>
-                <Button onClick={handleEditClose}>Cancel</Button>
-                <Button type='submit' >Submit</Button>
-              </DialogActions>
-          </Dialog>
+              },
+            }}
+        >
+          <DialogTitle>Change presentation title</DialogTitle>
+          <DialogContent>
+            <TextField
+                required
+                margin='dense'
+                id='name'
+                name='title'
+                label='Title'
+                type='text'
+                fullWidth
+                variant='standard'
+                defaultValue={title}
+            />
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={handleEditClose}>Cancel</Button>
+              <Button type='submit' onClick={handleEditClose}>Submit</Button>
+            </DialogActions>
+        </Dialog>
+        <BackDelete>
+          <Arrows direction={'left'} leftSlide={leftSlide} hidden={!canLeft()}/>
+          <Arrows direction={'right'} rightSlide={rightSlide} hidden={!canRight()}/>
+          <Button variant='outlined' color='error' onClick={handleClickOpen}>Delete presentation</Button>
+          <Button onClick={handleBack} variant='text'> Back</Button>
           <Dialog
+            style={{ zIndex: 9999 }}
             open={open}
             onClose={handleClose}
             aria-labelledby='alert-dialog-title'
@@ -255,10 +261,6 @@ const PresentationPage = ({ removeToken }) => {
               <Button onClick={deletePresentation} autoFocus>Yes</Button>
             </DialogActions>
           </Dialog>
-          <Arrows direction={'left'} leftSlide={leftSlide} hidden={!canLeft()}/>
-          <Arrows direction={'right'} rightSlide={rightSlide} hidden={!canRight()}/>
-          <Button variant='outlined' color='error' onClick={handleClickOpen}>Delete presentation</Button>
-          <Button onClick={handleBack} variant='text'> Back</Button>
         </BackDelete>
       </Title>
       <Container>
