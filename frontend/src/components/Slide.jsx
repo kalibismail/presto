@@ -75,6 +75,7 @@ const Slide = ({ slide, editSlide }) => {
   const outFocus = (e) => {
     setDraggable(false);
     setResizeable(false);
+    setSelectedBlockIndex(null);
   }
 
   const addElement = (e, contentType) => {
@@ -88,6 +89,7 @@ const Slide = ({ slide, editSlide }) => {
         width: '10',
         height: '10',
         contentType,
+        color: '#eb4034',
         content: 'Hello',
       });
     } else if (contentType === 'img') {
@@ -97,7 +99,18 @@ const Slide = ({ slide, editSlide }) => {
         width: '10',
         height: '10',
         contentType,
+        desc: 'unsw',
         content: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8vCGjalXRvCdH4L5kaI0MaQP2N5a0aV5pzZF1UZq0Zw&s',
+      });
+    } else if (contentType === 'video') {
+      newBlock.push({
+        left,
+        top,
+        width: '20',
+        height: '20',
+        contentType,
+        autoplay: true,
+        content: 'https://stream.mux.com/6fiGM5ChLz8T66ZZiuzk1KZuIKX8zJz00/medium.mp4',
       });
     }
 
@@ -116,7 +129,7 @@ const Slide = ({ slide, editSlide }) => {
             <>
             {
               b.contentType === 'text' &&
-              <textarea className={`target target${index}`}
+              <textarea className={`target${selectedBlockIndex} text`}
                     key={index}
                     onClick={(e) => handleClick(e, index)}
                     cols={parseInt(b.height)}
@@ -128,16 +141,20 @@ const Slide = ({ slide, editSlide }) => {
                       top: `${b.top}px`,
                       position: 'absolute',
                       zIndex: `${index}`,
-                      background: 'grey'
+                      color: `${b.color}`,
+                      border: '2px solid lightgrey',
+                      overflow: 'hidden',
+                      textAlign: 'left',
                     }}>
                 </textarea>
             }
             {
               b.contentType === 'img' &&
-              <img className={`target target${index}`}
+              <img className={`target${selectedBlockIndex} img`}
                     key={index}
                     onClick={(e) => handleClick(e, index)}
                     src={`${b.content}`}
+                    alt={`${b.desc}`}
                     style={{
                       left: `${b.left}px`,
                       top: `${b.top}px`,
@@ -149,13 +166,29 @@ const Slide = ({ slide, editSlide }) => {
                     }}
               />
             }
+            {
+              b.contentType === 'video' &&
+              <video className={`target${selectedBlockIndex} video`}
+                muted
+                controls
+                src={`${b.content}`}
+                style={{
+                  left: `${b.left}px`,
+                  top: `${b.top}px`,
+                  width: `${b.width}%`,
+                  height: `${b.height}%`,
+                  position: 'absolute',
+                  zIndex: `${index}`,
+                }}
+              />
+            }
             </>
           ))
         }
         {
           selectedBlockIndex !== null &&
           <Moveable
-            target={`.target.target${selectedBlockIndex}`}
+            target={`.target${selectedBlockIndex}`}
             snapContainer='.preview'
             individualGroupable={true}
             draggable={isDraggable}
@@ -168,6 +201,11 @@ const Slide = ({ slide, editSlide }) => {
               right: width,
               bottom: height,
             }}
+            // individualGroupableProps={element => {
+            //   if (element.classList.contains('text')) {
+            //     element.style.border = '2px solid lightgrey';
+            //   }
+            // }}
             onDrag={(e) => {
               e.target.style.transform = e.transform;
             }}
