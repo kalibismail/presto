@@ -66,6 +66,7 @@ const Slide = ({ slide, editSlide }) => {
     } else if (e.type === 'contextmenu') {
       const newBlock = [...block];
       delete newBlock[selectedBlockIndex];
+      setSelectedBlockIndex(null);
       setBlocks(newBlock);
       console.log('Right click');
     }
@@ -76,41 +77,79 @@ const Slide = ({ slide, editSlide }) => {
     setResizeable(false);
   }
 
-  const addElement = (e) => {
+  const addElement = (e, contentType) => {
     e.preventDefault();
     const newBlock = [...block];
-    newBlock.push({
-      left,
-      top,
-      width: '10',
-      height: '10',
-      contentType: 'text',
-      content: 'Hello',
-    });
+
+    if (contentType === 'text') {
+      newBlock.push({
+        left,
+        top,
+        width: '10',
+        height: '10',
+        contentType,
+        content: 'Hello',
+      });
+    } else if (contentType === 'img') {
+      newBlock.push({
+        left,
+        top,
+        width: '10',
+        height: '10',
+        contentType,
+        content: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8vCGjalXRvCdH4L5kaI0MaQP2N5a0aV5pzZF1UZq0Zw&s',
+      });
+    }
 
     setBlocks(newBlock);
   }
 
   return (
     <Container>
-      <button onClick={addElement}>add element</button>
+      <button onClick={(e) => addElement(e, 'text')}>add text</button>
+      <button onClick={(e) => addElement(e, 'img')}>add img</button>
+      <button onClick={(e) => addElement(e, 'video')}>add video</button>
+      <button onClick={(e) => addElement(e, 'code')}>add code</button>
       <Content className='preview' ref={contentRef} onClick={outFocus}>
         {block.length > 0 &&
           block.map((b, index) => (
-            <div className={`target target${index}`}
-              key={index}
-              onClick={(e) => handleClick(e, index)}
-              style={{
-                left: `${b.left}px`,
-                top: `${b.top}px`,
-                width: `${b.width}%`,
-                height: `${b.height}%`,
-                position: 'absolute',
-                zIndex: `${index}`,
-                background: 'grey'
-              }}>
-                {b.contentType} {b.content}
-            </div>
+            <>
+            {
+              b.contentType === 'text' &&
+              <textarea className={`target target${index}`}
+                    key={index}
+                    onClick={(e) => handleClick(e, index)}
+                    cols={parseInt(b.height)}
+                    rows={parseInt(b.width)}
+                    defaultValue={b.content}
+                    style={{
+                      display: 'block',
+                      left: `${b.left}px`,
+                      top: `${b.top}px`,
+                      position: 'absolute',
+                      zIndex: `${index}`,
+                      background: 'grey'
+                    }}>
+                </textarea>
+            }
+            {
+              b.contentType === 'img' &&
+              <img className={`target target${index}`}
+                    key={index}
+                    onClick={(e) => handleClick(e, index)}
+                    src={`${b.content}`}
+                    style={{
+                      left: `${b.left}px`,
+                      top: `${b.top}px`,
+                      width: `${b.width}%`,
+                      height: `${b.height}%`,
+                      position: 'absolute',
+                      zIndex: `${index}`,
+                      backgroundRepeat: 'cover',
+                    }}
+              />
+            }
+            </>
           ))
         }
         {
