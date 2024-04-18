@@ -9,6 +9,7 @@ const Slide = ({ slide, editSlide }) => {
   const contentRef = useRef(null);
   const [width, setWidth] = useState(0);
   const [height, setHeight] = useState(0);
+  const [clicks, setClicks] = useState(0);
 
   useEffect(() => {
     const update = () => {
@@ -28,12 +29,39 @@ const Slide = ({ slide, editSlide }) => {
     };
   }, []);
 
-  const handleBlockClick = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+  useEffect(() => {
+    let singleClickTimer;
+    if (clicks === 1) {
+      singleClickTimer = setTimeout(function () {
+        doSingleClickThing();
+        setClicks(0);
+      }, 250);
+    } else if (clicks === 2) {
+      doDoubleClickThing();
+      setClicks(0);
+    }
+    return () => clearTimeout(singleClickTimer);
+  }, [clicks]);
+
+  const doSingleClickThing = () => {
+    console.log('Left click');
     setDraggable(true);
     setResizeable(true);
-  }
+  };
+
+  const doDoubleClickThing = () => {
+    console.log('double clicked!');
+  };
+
+  const handleClick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === 'click') {
+      setClicks(clicks + 1);
+    } else if (e.type === 'contextmenu') {
+      console.log('Right click');
+    }
+  };
 
   const outFocus = (e) => {
     setDraggable(false);
@@ -44,25 +72,23 @@ const Slide = ({ slide, editSlide }) => {
     <Container>
       <Content className='preview' ref={contentRef} onClick={outFocus}>
       <div className='target target1'
-            onClick={handleBlockClick}
+            onClick={handleClick}
             style={{
               left: '0px',
               top: '0px',
-              transform: 'translate(150px, 100px)',
               width: '100px',
               height: '100px',
+              zIndex: '1',
             }}>
-            text
+            text1
       </div>
       <Moveable
         target={'.target'}
         snapContainer='.preview'
         individualGroupable={true}
         draggable={isDraggable}
-        snappable={true}
         resizable={isResizeable}
-        keepRatio={false}
-        throttleResize={1}
+        snappable={true}
         renderDirections={['nw', 'ne', 'sw', 'se']}
         bounds={{
           left: 0,
@@ -70,20 +96,22 @@ const Slide = ({ slide, editSlide }) => {
           right: width,
           bottom: height,
         }}
-        onDrag={(e) => {
-          e.target.style.transform = e.transform;
-          // setPosx(e.translate[0]);
-          // setPosy(e.translate[1]);
-        }}
-        onResize={(e) => {
-          const newWidth = Math.max(e.width, 2);
-          const newHeight = Math.max(e.height, 2);
-
-          e.target.style.width = `${newWidth}px`;
-          e.target.style.height = `${newHeight}px`;
-          e.target.style.transform = e.drag.transform;
-          // setWidth(newWidth);
-          // setHeight(newHeight);
+        // onDrag={(e) => {
+        //   e.target.style.transform = e.transform;
+        //   // setPosx(e.translate[0]);
+        //   // setPosy(e.translate[1]);
+        // }}
+        // onResize={(e) => {
+        //   const newWidth = Math.max(e.width, 2);
+        //   const newHeight = Math.max(e.height, 2);
+        //   e.target.style.width = `${newWidth}px`;
+        //   e.target.style.height = `${newHeight}px`;
+        //   e.target.style.transform = e.drag.transform;
+        //   // setWidth(newWidth);
+        //   // setHeight(newHeight);
+        // }}
+        onRender={e => {
+          e.target.style.cssText += e.cssText;
         }}
       />
       <SlideNumberDisplay>{slide.slide_no}</SlideNumberDisplay>
