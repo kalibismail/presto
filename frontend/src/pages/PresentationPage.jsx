@@ -269,11 +269,10 @@ const PresentationPage = ({ removeToken }) => {
             return <ListElement key={index} onClick={() => displaySlideContent(index)} >{slide.slide_no}</ListElement>
           })}
         </SlideList>
-
         {
           slides.length > 0 &&
           <Slide editSlide={editSlide} slide={slides[selectedSlideIndex]}>
-            Content for slides {slides[selectedSlideIndex].slide_no}
+            {slides[selectedSlideIndex].slide_no}
 
           </Slide>
         }
