@@ -13,7 +13,6 @@ const Slide = ({ slide, editSlide }) => {
   const [top, setTop] = useState(0);
   const [clicks, setClicks] = useState(0);
   const [selectedBlockIndex, setSelectedBlockIndex] = useState(null);
-  const [eid, setEid] = useState(0);
 
   useEffect(() => {
     setBlocks([]);
@@ -85,7 +84,6 @@ const Slide = ({ slide, editSlide }) => {
 
     if (contentType === 'text') {
       newBlock.push({
-        eid,
         left,
         top,
         width: '10',
@@ -97,7 +95,6 @@ const Slide = ({ slide, editSlide }) => {
       });
     } else if (contentType === 'img') {
       newBlock.push({
-        eid,
         left,
         top,
         width: '10',
@@ -108,7 +105,6 @@ const Slide = ({ slide, editSlide }) => {
       });
     } else if (contentType === 'video') {
       newBlock.push({
-        eid,
         left,
         top,
         width: '20',
@@ -119,7 +115,6 @@ const Slide = ({ slide, editSlide }) => {
       });
     } else if (contentType === 'code') {
       newBlock.push({
-        eid,
         left,
         top,
         width: '10',
@@ -131,7 +126,6 @@ const Slide = ({ slide, editSlide }) => {
       });
     }
     setBlocks(newBlock);
-    setEid(eid + 1);
   }
 
   return (
@@ -144,10 +138,10 @@ const Slide = ({ slide, editSlide }) => {
         {block.length > 0 &&
           block.map((b, index) => (
             <>
-            {
+              {
               b.contentType === 'text' &&
-              <textarea className={`target${selectedBlockIndex} text`}
-                    key={b.eid}
+              <textarea className={`target${index} text`}
+                    key={index}
                     onClick={(e) => handleClick(e, index)}
                     cols={parseInt(b.height)}
                     rows={parseInt(b.width)}
@@ -166,64 +160,64 @@ const Slide = ({ slide, editSlide }) => {
                       resize: 'none',
                     }}>
                 </textarea>
-            }
-            {
-              b.contentType === 'img' &&
-              <img className={`target${selectedBlockIndex} img`}
-                      key={b.eid}
-                      onClick={(e) => handleClick(e, index)}
-                      src={`${b.content}`}
-                      alt={`${b.desc}`}
-                      style={{
-                        left: `${b.left}px`,
-                        top: `${b.top}px`,
-                        width: `${b.width}%`,
-                        height: `${b.height}%`,
-                        position: 'absolute',
-                        zIndex: `${index}`,
-                        backgroundRepeat: 'cover',
-                      }}
-              />
-            }
-            {
-              b.contentType === 'video' &&
-              <video className={`target${selectedBlockIndex} video`}
-                      key={b.eid}
-                      muted
-                      controls
-                      src={`${b.content}`}
-                      style={{
-                        left: `${b.left}px`,
-                        top: `${b.top}px`,
-                        width: `${b.width}%`,
-                        height: `${b.height}%`,
-                        position: 'absolute',
-                        zIndex: `${index}`,
-                      }}
-              />
-            }
-            {
-              b.contentType === 'code' &&
-              <textarea className={`target${selectedBlockIndex} text`}
-                      key={b.eid}
-                      onClick={(e) => handleClick(e, index)}
-                      cols={parseInt(b.height)}
-                      rows={parseInt(b.width)}
-                      defaultValue={b.content}
-                      style={{
-                        display: 'block',
-                        left: `${b.left}px`,
-                        top: `${b.top}px`,
-                        position: 'absolute',
-                        zIndex: `${index}`,
-                        color: `${b.color}`,
-                        border: '2px solid lightgrey',
-                        overflow: 'hidden',
-                        textAlign: 'left',
-                        fontSize: `${b.fontSize}em`
-                      }}>
-                </textarea>
-            }
+              }
+              {
+                b.contentType === 'img' &&
+                <img className={`target${index} img`}
+                        key={index}
+                        onClick={(e) => handleClick(e, index)}
+                        src={`${b.content}`}
+                        alt={`${b.desc}`}
+                        style={{
+                          left: `${b.left}px`,
+                          top: `${b.top}px`,
+                          width: `${b.width}%`,
+                          height: `${b.height}%`,
+                          position: 'absolute',
+                          zIndex: `${index}`,
+                          backgroundRepeat: 'cover',
+                        }}
+                />
+              }
+              {
+                b.contentType === 'video' &&
+                <video className={`target${index} video`}
+                        key={index}
+                        muted
+                        controls
+                        src={`${b.content}`}
+                        style={{
+                          left: `${b.left}px`,
+                          top: `${b.top}px`,
+                          width: `${b.width}%`,
+                          height: `${b.height}%`,
+                          position: 'absolute',
+                          zIndex: `${index}`,
+                        }}
+                />
+              }
+              {
+                b.contentType === 'code' &&
+                <textarea className={`target${index} text`}
+                        key={index}
+                        onClick={(e) => handleClick(e, index)}
+                        cols={parseInt(b.height)}
+                        rows={parseInt(b.width)}
+                        defaultValue={b.content}
+                        style={{
+                          display: 'block',
+                          left: `${b.left}px`,
+                          top: `${b.top}px`,
+                          position: 'absolute',
+                          zIndex: `${index}`,
+                          color: `${b.color}`,
+                          border: '2px solid lightgrey',
+                          overflow: 'hidden',
+                          textAlign: 'left',
+                          fontSize: `${b.fontSize}em`
+                        }}>
+                  </textarea>
+              }
             </>
           ))
         }
