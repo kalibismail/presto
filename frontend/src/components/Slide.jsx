@@ -9,6 +9,8 @@ const Slide = ({ slide, editSlide }) => {
   const contentRef = useRef(null);
   const [width, setWidth] = useState(0);
   const [height, setHeight] = useState(0);
+  const [left, setLeft] = useState(0);
+  const [top, setTop] = useState(0);
   const [clicks, setClicks] = useState(0);
 
   useEffect(() => {
@@ -16,8 +18,8 @@ const Slide = ({ slide, editSlide }) => {
       if (contentRef.current) {
         setWidth(contentRef.current.offsetWidth);
         setHeight(contentRef.current.offsetHeight);
-        console.log(width);
-        console.log(height);
+        setLeft(contentRef.current.offsetLeft);
+        setTop(contentRef.current.offsetTop);
       }
     };
 
@@ -71,16 +73,27 @@ const Slide = ({ slide, editSlide }) => {
   return (
     <Container>
       <Content className='preview' ref={contentRef} onClick={outFocus}>
-      <div className='target target1'
+      <div className='target'
             onClick={handleClick}
             style={{
-              left: '0px',
-              top: '0px',
+              left: `${left}px`,
+              top: `${top}px`,
               width: '100px',
               height: '100px',
-              zIndex: '1',
+              position: 'absolute',
             }}>
             text1
+      </div>
+      <div className='target'
+            onClick={handleClick}
+            style={{
+              left: `${left}px`,
+              top: `${top}px`,
+              width: '100px',
+              height: '100px',
+              position: 'absolute',
+            }}>
+            text2
       </div>
       <Moveable
         target={'.target'}
