@@ -64,6 +64,9 @@ const Slide = ({ slide, editSlide }) => {
       setClicks(clicks + 1);
       setSelectedBlockIndex(index);
     } else if (e.type === 'contextmenu') {
+      const newBlock = [...block];
+      delete newBlock[selectedBlockIndex];
+      setBlocks(newBlock);
       console.log('Right click');
     }
   };
@@ -103,6 +106,7 @@ const Slide = ({ slide, editSlide }) => {
                 width: `${b.width}%`,
                 height: `${b.height}%`,
                 position: 'absolute',
+                zIndex: `${index}`,
                 background: 'grey'
               }}>
                 {b.contentType} {b.content}
