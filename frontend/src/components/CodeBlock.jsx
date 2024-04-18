@@ -53,7 +53,10 @@ const CodeBlock = () => {
             label="Code"
             type="text"
             fullWidth
+            rows={4}
+            multiline
             variant="standard"
+            sx={{ border: '2px solid black', padding: '10px' }}
         />
         <TextField
             required

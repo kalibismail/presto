@@ -70,8 +70,11 @@ const TextButton = ({ createBlock }) => {
             name="content"
             label="Text"
             type="text"
+            rows={4}
+            multiline
             fullWidth
             variant="standard"
+            sx={{ border: '2px solid black', padding: '10px' }}
         />
         <TextField
             required
