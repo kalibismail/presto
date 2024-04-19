@@ -155,54 +155,54 @@ const Slide = ({ slide, editSlide }) => {
     editorRef.current = editor;
   }
 
-  const addElement = (e, contentType) => {
-    e.preventDefault();
-    const newElements = [...elements];
+  // const addElement = (e, contentType) => {
+  //   e.preventDefault();
+  //   const newElements = [...elements];
 
-    if (contentType === 'text') {
-      newElements.push({
-        left,
-        top,
-        rows: '10',
-        cols: '10',
-        contentType,
-        color: '#eb4034',
-        content: 'Hello',
-        fontSize: '2',
-      });
-    } else if (contentType === 'img') {
-      newElements.push({
-        left,
-        top,
-        width: '10',
-        height: '10',
-        contentType,
-        desc: 'unsw',
-        content: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8vCGjalXRvCdH4L5kaI0MaQP2N5a0aV5pzZF1UZq0Zw&s',
-      });
-    } else if (contentType === 'video') {
-      newElements.push({
-        left,
-        top,
-        width: '20',
-        height: '20',
-        contentType,
-        autoplay: true,
-        content: 'https://stream.mux.com/6fiGM5ChLz8T66ZZiuzk1KZuIKX8zJz00/medium.mp4',
-      });
-    } else if (contentType === 'code') {
-      newElements.push({
-        left,
-        top,
-        rows: '50',
-        cols: '50',
-        contentType,
-        content: 'console.log("hello, world")',
-        fontSize: '1',
-      });
-    }
-    setElements(newElements);
-  }
+  //   if (contentType === 'text') {
+  //     newElements.push({
+  //       left,
+  //       top,
+  //       rows: '10',
+  //       cols: '10',
+  //       contentType,
+  //       color: '#eb4034',
+  //       content: 'Hello',
+  //       fontSize: '2',
+  //     });
+  //   } else if (contentType === 'img') {
+  //     newElements.push({
+  //       left,
+  //       top,
+  //       width: '10',
+  //       height: '10',
+  //       contentType,
+  //       desc: 'unsw',
+  //       content: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8vCGjalXRvCdH4L5kaI0MaQP2N5a0aV5pzZF1UZq0Zw&s',
+  //     });
+  //   } else if (contentType === 'video') {
+  //     newElements.push({
+  //       left,
+  //       top,
+  //       width: '20',
+  //       height: '20',
+  //       contentType,
+  //       autoplay: true,
+  //       content: 'https://stream.mux.com/6fiGM5ChLz8T66ZZiuzk1KZuIKX8zJz00/medium.mp4',
+  //     });
+  //   } else if (contentType === 'code') {
+  //     newElements.push({
+  //       left,
+  //       top,
+  //       rows: '50',
+  //       cols: '50',
+  //       contentType,
+  //       content: 'console.log("hello, world")',
+  //       fontSize: '1',
+  //     });
+  //   }
+  //   setElements(newElements);
+  // }
 
   const addText = (rows, cols, color, content, fontSize) => {
     const newElements = [...elements];
@@ -263,10 +263,10 @@ const Slide = ({ slide, editSlide }) => {
 
   return (
     <Container>
-      <button onClick={(e) => addElement(e, 'text')}>add text</button>
+      {/* <button onClick={(e) => addElement(e, 'text')}>add text</button>
       <button onClick={(e) => addElement(e, 'img')}>add img</button>
       <button onClick={(e) => addElement(e, 'video')}>add video</button>
-      <button onClick={(e) => addElement(e, 'code')}>add code</button>
+      <button onClick={(e) => addElement(e, 'code')}>add code</button> */}
       <Content className='preview' ref={contentRef} onClick={outFocus}>
         {slide.elements.length > 0 &&
           slide.elements.map((b, index) => (
