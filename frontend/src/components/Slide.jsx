@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import Moveable from 'react-moveable';
 import Editor from '@monaco-editor/react';
@@ -15,6 +15,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import Button from 'react-bootstrap/Button';
 import Tools from './Tools';
+import { PresentationsContext } from '../PresentationsContext';
 
 const Slide = ({ slide, editSlide }) => {
   const [elements, setElements] = useState([]);
@@ -32,9 +33,7 @@ const Slide = ({ slide, editSlide }) => {
   const [imgOpen, setImgOpen] = useState(false);
   const [videoOpen, setVideoOpen] = useState(false);
   const [codeOpen, setCodeOpen] = useState(false);
-
-  // const [videoRefs, setVideoRefs] = useState([]);
-  // const refs = useRef([]);
+  const { defaultThemeGlobal } = useContext(PresentationsContext)
 
   const [language, setLanguage] = React.useState('');
 
@@ -80,21 +79,6 @@ const Slide = ({ slide, editSlide }) => {
     }
     return () => clearTimeout(singleClickTimer);
   }, [clicks]);
-  // const attemptPlay = (ref) => {
-  //   ref &&
-  //     ref.current &&
-  //     ref.current.play().catch(error => {
-  //       console.error("Error attempting to play", error);
-  //     });
-  // };
-
-  // useEffect(() => {
-  //   videoRefs &&
-  //   videoRefs.forEach((video, index) => {
-  //     const ref = refs.current[index];
-  //     attemptPlay(ref);
-  //   });
-  // }, [videoRefs]);
 
   const doSingleClickThing = () => {
     setDraggable(true);
@@ -102,7 +86,6 @@ const Slide = ({ slide, editSlide }) => {
   };
 
   const doDoubleClickThing = () => {
-    console.log(elements[selectedBlockIndex].contentType);
     if (elements[selectedBlockIndex].contentType === 'text') {
       setTextOpen(true);
     } else if (elements[selectedBlockIndex].contentType === 'img') {
@@ -112,7 +95,6 @@ const Slide = ({ slide, editSlide }) => {
     } else if (elements[selectedBlockIndex].contentType === 'code') {
       setCodeOpen(true);
     }
-    console.log('double clicked!');
   };
 
   const handleClick = (e, index) => {
@@ -125,7 +107,6 @@ const Slide = ({ slide, editSlide }) => {
       const newElements = elements.filter(element => elements.indexOf(element) !== selectedBlockIndex);
       setSelectedBlockIndex(null);
       setElements(newElements);
-      console.log('Right click');
     }
   };
 
@@ -154,55 +135,6 @@ const Slide = ({ slide, editSlide }) => {
   const handleEditorDidMount = (editor, monaco) => {
     editorRef.current = editor;
   }
-
-  // const addElement = (e, contentType) => {
-  //   e.preventDefault();
-  //   const newElements = [...elements];
-
-  //   if (contentType === 'text') {
-  //     newElements.push({
-  //       left,
-  //       top,
-  //       rows: '10',
-  //       cols: '10',
-  //       contentType,
-  //       color: '#eb4034',
-  //       content: 'Hello',
-  //       fontSize: '2',
-  //     });
-  //   } else if (contentType === 'img') {
-  //     newElements.push({
-  //       left,
-  //       top,
-  //       width: '10',
-  //       height: '10',
-  //       contentType,
-  //       desc: 'unsw',
-  //       content: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8vCGjalXRvCdH4L5kaI0MaQP2N5a0aV5pzZF1UZq0Zw&s',
-  //     });
-  //   } else if (contentType === 'video') {
-  //     newElements.push({
-  //       left,
-  //       top,
-  //       width: '20',
-  //       height: '20',
-  //       contentType,
-  //       autoplay: true,
-  //       content: 'https://stream.mux.com/6fiGM5ChLz8T66ZZiuzk1KZuIKX8zJz00/medium.mp4',
-  //     });
-  //   } else if (contentType === 'code') {
-  //     newElements.push({
-  //       left,
-  //       top,
-  //       rows: '50',
-  //       cols: '50',
-  //       contentType,
-  //       content: 'console.log("hello, world")',
-  //       fontSize: '1',
-  //     });
-  //   }
-  //   setElements(newElements);
-  // }
 
   const addText = (rows, cols, color, content, fontSize) => {
     const newElements = [...elements];
@@ -262,7 +194,7 @@ const Slide = ({ slide, editSlide }) => {
   }
 
   return (
-    <Container>
+    <Container style={{ background: `${slide.theme || defaultThemeGlobal || '#fff'}` }}>
       <Content className='preview' ref={contentRef} onClick={outFocus}>
         {slide.elements.length > 0 &&
           slide.elements.map((b, index) => (
@@ -604,7 +536,6 @@ const Slide = ({ slide, editSlide }) => {
                     const newElement = newElements[selectedBlockIndex];
                     newElement.content = formJson.code;
                     newElement.fontSize = formJson.fontSize;
-                    console.log(formJson.code);
                     setElements(newElements);
                   },
                 }}
@@ -656,7 +587,6 @@ const Container = styled.div`
   position: relative;
   width: 100%;
   height: 100%;
-  background: white;
   border: 1px solid #000;
 `
 

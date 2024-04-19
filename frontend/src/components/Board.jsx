@@ -30,10 +30,11 @@ const Board = () => {
       id: presentations.length + 1,
       title,
       desc,
-      thumbnail,
+      theme: undefined,
       createdAt: now.toISOString(),
       modifiedAt: now.toISOString(),
       slides: [],
+      thumbnail,
     };
     appendPresentation(newPresentation)
   };

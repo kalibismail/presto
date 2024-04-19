@@ -15,7 +15,7 @@ import Slide from '../components/Slide';
 
 const PresentationPage = ({ removeToken }) => {
   const { presentationId } = useParams();
-  const { presentations, setPresentations } = useContext(PresentationsContext);
+  const { presentations, setPresentations, setDefaultThemeGlobal } = useContext(PresentationsContext);
   const [presentation, setPresentation] = useState(presentations.filter(p => p.id === Number(presentationId))[0])
   const [slides, setSlides] = useState(presentation.slides);
   const [title, setTitle] = useState(presentation.title);
@@ -24,6 +24,12 @@ const PresentationPage = ({ removeToken }) => {
   const [editOpen, setEditOpen] = useState(false);
   const [thumbnail, setThumbnail] = useState(presentation.thumbnail);
   const [thumbnailModalOpen, setThumbnailModalOpen] = useState(false);
+  const [theme, setTheme] = useState(presentation.theme)
+  const [currTheme, setCurrTheme] = useState()
+  const [gradTheme, setGradeTheme] = useState()
+  const [secTheme, setSecTheme] = useState()
+  const [defaultTheme, setDefaultTheme] = useState()
+  const [themeModalOpen, setThemeModalOpen] = useState(false)
   const navigate = useNavigate();
   const divRef = useRef(null);
 
@@ -61,10 +67,21 @@ const PresentationPage = ({ removeToken }) => {
 
   useEffect(() => {
     const newPresentation = { ...presentation }
-    console.log(thumbnail)
     newPresentation.thumbnail = thumbnail
     setPresentation(newPresentation)
   }, [thumbnail])
+
+  useEffect(() => {
+    if (!theme) {
+      return
+    }
+    const newSlide = { ...slides[selectedSlideIndex] }
+    newSlide.theme = theme
+    editSlide(newSlide)
+    if (defaultTheme) {
+      setDefaultThemeGlobal(theme)
+    }
+  }, [theme])
 
   const focusDiv = () => {
     if (editOpen === false && divRef.current) {
@@ -75,6 +92,7 @@ const PresentationPage = ({ removeToken }) => {
   const addSlide = () => {
     const newSlide = {
       slide_no: slides.length,
+      theme: undefined,
       elements: [],
     }
     setSlides([...slides, newSlide]);
@@ -83,7 +101,6 @@ const PresentationPage = ({ removeToken }) => {
   const deleteSlide = () => {
     if (slides.length > 1) {
       let newSlides = [...slides]
-      console.log(slides)
       if (selectedSlideIndex === 0) {
         newSlides.shift()
         newSlides = newSlides.map(slide => {
@@ -192,6 +209,28 @@ const PresentationPage = ({ removeToken }) => {
     setThumbnailModalOpen(false);
   };
 
+  const handleThemeModalOpen = () => {
+    setThemeModalOpen(true)
+  }
+
+  const handleThemeModalClose = (e) => {
+    setThemeModalOpen(false)
+    if (e.target.type !== 'submit') {
+      return
+    }
+    if (gradTheme) {
+      if (currTheme && secTheme) {
+        setTheme(`linear-gradient(135deg, ${currTheme}, ${secTheme})`)
+      } else if (currTheme) {
+        setTheme(`linear-gradient(135deg, ${currTheme}, transparent)`)
+      } else if (secTheme) {
+        setTheme(`linear-gradient(135deg, transparent, ${secTheme})`)
+      }
+    } else {
+      setTheme(currTheme)
+    }
+  }
+
   return (
     <div tabIndex={0} ref={divRef} onKeyDown={handleKeyDown} style={{ overflow: 'hidden' }}>
       <NavBar name={'Presentation'} removeToken={removeToken} />
@@ -203,6 +242,7 @@ const PresentationPage = ({ removeToken }) => {
         <Button variant='outlined' onClick={handleThumbnailModalOpen}>Edit Thumbnail</Button>
         <Button onClick={addSlide} variant='text'> Add slides</Button>
         <Button onClick={deleteSlide} variant='text'>Delete slide</Button>
+        <Button variant='outlined' onClick={handleThemeModalOpen}>Edit Theme</Button>
         <Dialog
             style={{ zIndex: 9999 }}
             open={editOpen}
@@ -243,7 +283,6 @@ const PresentationPage = ({ removeToken }) => {
           aria-labelledby='thumbnail-dialog-title'
           PaperProps={{
             onChange: (e) => {
-              // Handle image upload here
               e.preventDefault()
               const file = e.target.files[0];
               const reader = new FileReader();
@@ -264,6 +303,51 @@ const PresentationPage = ({ removeToken }) => {
           <DialogActions>
             <Button onClick={handleThumbnailModalClose}>Cancel</Button>
             <Button type='submit' onClick={handleThumbnailModalClose}>Save</Button>
+          </DialogActions>
+        </Dialog>
+        <Dialog
+          open={themeModalOpen}
+          onClose={handleThemeModalClose}
+          aria-labelledby='theme-dialog-title'
+          PaperProps={{
+            onChange: e => {
+              if (e.target.name === 'currTheme') setCurrTheme(e.target.value)
+              else if (e.target.name === 'gradTheme') setGradeTheme(e.target.checked)
+              else if (e.target.name === 'secTheme') setSecTheme(e.target.value)
+              else if (e.target.name === 'defaultTheme') setDefaultTheme(e.target.checked)
+            }
+          }}
+        >
+          <DialogTitle id='thumbnail-dialog-title'>Change Theme</DialogTitle>
+          <DialogContent style={{ textAlign: 'center' }}>
+            <label htmlFor='currTheme' style={{ padding: '5px' }}>Primary:</label>
+            <input
+              type='color'
+              name='currTheme'
+              required
+            />
+            <br />
+            <label htmlFor='currTheme' style={{ padding: '5px' }}>Use Gradient (Secondary colour only applies if this is checked)? </label>
+            <input
+              type='checkbox'
+              name='gradTheme'
+            />
+            <br />
+            <label htmlFor='secTheme' style={{ padding: '5px' }}>Secondary:</label>
+            <input
+              type='color'
+              name='secTheme'
+            />
+            <br />
+            <label htmlFor='currTheme' style={{ padding: '5px' }}>Default? </label>
+            <input
+              type='checkbox'
+              name='defaultTheme'
+            />
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={handleThemeModalClose}>Cancel</Button>
+            <Button type='submit' onClick={handleThemeModalClose}>Save</Button>
           </DialogActions>
         </Dialog>
         <BackDelete>

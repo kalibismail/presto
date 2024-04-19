@@ -36,7 +36,6 @@ const VideoButton = ({ addVideo }) => {
             const height = formJson.height;
             const content = formJson.url;
             const autoplay = formJson.autoplay;
-            console.log(autoplay);
             addVideo(width, height, autoplay, content);
           },
         }}

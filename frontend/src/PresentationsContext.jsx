@@ -5,6 +5,7 @@ export const PresentationsContext = createContext()
 
 export const PresentationsProvider = ({ children }) => {
   const [presentations, setPresentations] = useState([])
+  const [defaultThemeGlobal, setDefaultThemeGlobal] = useState(undefined)
   const url = 'http://localhost:5005/store';
 
   useEffect(() => {
@@ -13,7 +14,7 @@ export const PresentationsProvider = ({ children }) => {
 
   useEffect(() => {
     updateUserData()
-  }, [presentations])
+  }, [presentations, defaultThemeGlobal])
 
   const getUserData = async () => {
     try {
@@ -25,6 +26,7 @@ export const PresentationsProvider = ({ children }) => {
       });
       if (response.data.store.presentations) {
         setPresentations(response.data.store.presentations);
+        setDefaultThemeGlobal(response.data.store.defaultThemeGlobal)
       }
     } catch (error) {
       console.error(error);
@@ -37,6 +39,7 @@ export const PresentationsProvider = ({ children }) => {
       await axios.put(url, {
         store: {
           presentations,
+          defaultThemeGlobal,
         },
       }, {
         headers: {
@@ -49,7 +52,7 @@ export const PresentationsProvider = ({ children }) => {
   }
 
   return (
-    <PresentationsContext.Provider value={{ presentations, setPresentations }}>
+    <PresentationsContext.Provider value={{ presentations, setPresentations, defaultThemeGlobal, setDefaultThemeGlobal }}>
       {children}
     </ PresentationsContext.Provider>
   )

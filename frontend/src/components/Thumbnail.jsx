@@ -19,7 +19,7 @@ const Thumbnail = ({ presentation }) => {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', flex: '1' }}>
           <div style={{ width: '140px', height: '20px', margin: '5px' }}>
-            {title.length > 17 ? `${title.slice(0, 16)}...` : title}
+            {title && (title.length > 17 ? `${title.slice(0, 16)}...` : title)}
           </div>
           <div style={{ width: '140px', height: '110px', margin: '5px', overflowWrap: 'anywhere' }}>
             {desc}
