@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import Moveable from 'react-moveable';
+import Editor from '@monaco-editor/react';
 
 const Slide = ({ slide, editSlide }) => {
   const [block, setBlocks] = useState([]);
@@ -13,7 +14,9 @@ const Slide = ({ slide, editSlide }) => {
   const [top, setTop] = useState(0);
   const [clicks, setClicks] = useState(0);
   const [selectedBlockIndex, setSelectedBlockIndex] = useState(null);
-
+  const editorRef = useRef(null);
+  // const [videoRefs, setVideoRefs] = useState([]);
+  // const refs = useRef([]);
   useEffect(() => {
     setBlocks([]);
     const update = () => {
@@ -46,6 +49,21 @@ const Slide = ({ slide, editSlide }) => {
     }
     return () => clearTimeout(singleClickTimer);
   }, [clicks]);
+  // const attemptPlay = (ref) => {
+  //   ref &&
+  //     ref.current &&
+  //     ref.current.play().catch(error => {
+  //       console.error("Error attempting to play", error);
+  //     });
+  // };
+
+  // useEffect(() => {
+  //   videoRefs &&
+  //   videoRefs.forEach((video, index) => {
+  //     const ref = refs.current[index];
+  //     attemptPlay(ref);
+  //   });
+  // }, [videoRefs]);
 
   const doSingleClickThing = () => {
     console.log(block);
@@ -76,6 +94,10 @@ const Slide = ({ slide, editSlide }) => {
     setDraggable(false);
     setResizeable(false);
     setSelectedBlockIndex(null);
+  }
+
+  const handleEditorDidMount = (editor, monaco) => {
+    editorRef.current = editor;
   }
 
   const addElement = (e, contentType) => {
@@ -117,11 +139,11 @@ const Slide = ({ slide, editSlide }) => {
       newBlock.push({
         left,
         top,
-        width: '10',
-        height: '10',
+        width: '50',
+        height: '50',
         contentType,
         color: '#eb4034',
-        content: 'print("hello, world")',
+        content: 'console.log("hello, world")',
         fontSzie: '1.25',
       });
     }
@@ -198,25 +220,46 @@ const Slide = ({ slide, editSlide }) => {
               }
               {
                 b.contentType === 'code' &&
-                <textarea className={`target${index} text`}
-                        key={index}
-                        onClick={(e) => handleClick(e, index)}
-                        cols={parseInt(b.height)}
-                        rows={parseInt(b.width)}
-                        defaultValue={b.content}
-                        style={{
-                          display: 'block',
-                          left: `${b.left}px`,
-                          top: `${b.top}px`,
-                          position: 'absolute',
-                          zIndex: `${index}`,
-                          color: `${b.color}`,
-                          border: '2px solid lightgrey',
-                          overflow: 'hidden',
-                          textAlign: 'left',
-                          fontSize: `${b.fontSize}em`
-                        }}>
-                  </textarea>
+                <div className={`target${index} code`}
+                      style={{
+                        left: `${b.left}px`,
+                        top: `${b.top}px`,
+                        width: `${b.width}%`,
+                        height: `${b.height}%`,
+                        position: 'absolute',
+                        zIndex: `${index}`,
+                        padding: '10px',
+                        backgroundColor: 'blue'
+                      }}>
+                  <Editor
+                      height='100%'
+                      width='100%'
+                      theme="vs-dark"
+                      options={{ readOnly: false }}
+                      defaultLanguage="javascript"
+                      defaultValue={b.content}
+                      onMount={handleEditorDidMount}
+                    />
+                </div>
+                // <textarea className={`target${index} text`}
+                //         key={index}
+                //         onClick={(e) => handleClick(e, index)}
+                //         cols={parseInt(b.height)}
+                //         rows={parseInt(b.width)}
+                //         defaultValue={b.content}
+                //         style={{
+                //           display: 'block',
+                //           left: `${b.left}px`,
+                //           top: `${b.top}px`,
+                //           position: 'absolute',
+                //           zIndex: `${index}`,
+                //           color: `${b.color}`,
+                //           border: '2px solid lightgrey',
+                //           overflow: 'hidden',
+                //           textAlign: 'left',
+                //           fontSize: `${b.fontSize}em`
+                //         }}>
+                //   </textarea>
               }
             </>
           ))
