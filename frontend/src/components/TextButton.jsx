@@ -41,7 +41,7 @@ const TextButton = ({ createBlock }) => {
           },
         }}
     >
-        <DialogTitle>Crate a Textfiled</DialogTitle>
+        <DialogTitle>Create a textfiled</DialogTitle>
         <DialogContent>
         <TextField
             required

@@ -41,7 +41,7 @@ const ImageButton = () => {
             id="size"
             name="size"
             label="Size"
-            type="text"
+            type="number"
             fullWidth
             variant="standard"
         />
@@ -56,7 +56,6 @@ const ImageButton = () => {
             variant="standard"
         />
         <TextField
-            required
             margin="dense"
             id="desc"
             name="desc"
@@ -68,7 +67,7 @@ const ImageButton = () => {
         </DialogContent>
         <DialogActions>
         <Button onClick={handleClose}>Cancel</Button>
-        <Button type="submit" onClick={handleOpen} >Submit</Button>
+        <Button type="submit" onClick={handleClose} >Submit</Button>
         </DialogActions>
       </Dialog>
       </>

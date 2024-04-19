@@ -2,6 +2,18 @@ import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import Moveable from 'react-moveable';
 import Editor from '@monaco-editor/react';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
+import FormControl from '@mui/material/FormControl';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import TextField from '@mui/material/TextField';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
+import Button from 'react-bootstrap/Button';
 
 const Slide = ({ slide, editSlide }) => {
   const [elements, setElements] = useState([]);
@@ -15,8 +27,20 @@ const Slide = ({ slide, editSlide }) => {
   const [clicks, setClicks] = useState(0);
   const [selectedBlockIndex, setSelectedBlockIndex] = useState(null);
   const editorRef = useRef(null);
+  const [textOpen, setTextOpen] = useState(false);
+  const [imgOpen, setImgOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
+  const [codeOpen, setCodeOpen] = useState(false);
+
   // const [videoRefs, setVideoRefs] = useState([]);
   // const refs = useRef([]);
+
+  const [language, setLanguage] = React.useState('');
+
+  const handleChange = (event) => {
+    setLanguage(event.target.value);
+  };
+
   useEffect(() => {
     setElements(slide.elements);
     const update = () => {
@@ -48,7 +72,7 @@ const Slide = ({ slide, editSlide }) => {
       singleClickTimer = setTimeout(function () {
         doSingleClickThing();
         setClicks(0);
-      }, 250);
+      }, 500);
     } else if (clicks === 2) {
       doDoubleClickThing();
       setClicks(0);
@@ -72,21 +96,30 @@ const Slide = ({ slide, editSlide }) => {
   // }, [videoRefs]);
 
   const doSingleClickThing = () => {
-    console.log(elements);
     setDraggable(true);
     setResizeable(true);
   };
 
   const doDoubleClickThing = () => {
+    console.log(elements[selectedBlockIndex].contentType);
+    if (elements[selectedBlockIndex].contentType === 'text') {
+      setTextOpen(true);
+    } else if (elements[selectedBlockIndex].contentType === 'img') {
+      setImgOpen(true);
+    } else if (elements[selectedBlockIndex].contentType === 'video') {
+      setVideoOpen(true);
+    } else if (elements[selectedBlockIndex].contentType === 'code') {
+      setCodeOpen(true);
+    }
     console.log('double clicked!');
   };
 
   const handleClick = (e, index) => {
     e.preventDefault();
     e.stopPropagation();
+    setSelectedBlockIndex(index);
     if (e.type === 'click') {
       setClicks(clicks + 1);
-      setSelectedBlockIndex(index);
     } else if (e.type === 'contextmenu') {
       const newElements = elements.filter(element => elements.indexOf(element) !== selectedBlockIndex);
       setSelectedBlockIndex(null);
@@ -101,6 +134,22 @@ const Slide = ({ slide, editSlide }) => {
     setSelectedBlockIndex(null);
   }
 
+  const handleTextClose = () => {
+    setTextOpen(false);
+  };
+
+  const handleImgClose = () => {
+    setImgOpen(false);
+  };
+
+  const handleVideoClose = () => {
+    setVideoOpen(false);
+  };
+
+  const handleCodeClose = () => {
+    setCodeOpen(false);
+  };
+
   const handleEditorDidMount = (editor, monaco) => {
     editorRef.current = editor;
   }
@@ -113,12 +162,12 @@ const Slide = ({ slide, editSlide }) => {
       newElements.push({
         left,
         top,
-        width: '10',
-        height: '10',
+        rows: '10',
+        cols: '10',
         contentType,
         color: '#eb4034',
         content: 'Hello',
-        fontSize: '1.25',
+        fontSize: '2',
       });
     } else if (contentType === 'img') {
       newElements.push({
@@ -144,12 +193,12 @@ const Slide = ({ slide, editSlide }) => {
       newElements.push({
         left,
         top,
-        width: '50',
-        height: '50',
+        rows: '50',
+        cols: '50',
         contentType,
         color: '#eb4034',
         content: 'console.log("hello, world")',
-        fontSize: '1.25',
+        fontSize: '1',
       });
     }
     setElements(newElements);
@@ -171,8 +220,8 @@ const Slide = ({ slide, editSlide }) => {
                     key={index}
                     onClick={(e) => handleClick(e, index)}
                     onContextMenu={e => handleClick(e, index)}
-                    cols={parseInt(b.height)}
-                    rows={parseInt(b.width)}
+                    cols={parseInt(b.cols)}
+                    rows={parseInt(b.rows)}
                     defaultValue={b.content}
                     style={{
                       display: 'block',
@@ -194,6 +243,7 @@ const Slide = ({ slide, editSlide }) => {
                 <img className={`target${index} img`}
                         key={index}
                         onClick={(e) => handleClick(e, index)}
+                        onContextMenu={e => handleClick(e, index)}
                         src={`${b.content}`}
                         alt={`${b.desc}`}
                         style={{
@@ -209,24 +259,10 @@ const Slide = ({ slide, editSlide }) => {
               }
               {
                 b.contentType === 'video' &&
-                <video className={`target${index} video`}
-                        key={index}
-                        muted
-                        controls
-                        src={`${b.content}`}
-                        style={{
-                          left: `${b.left}px`,
-                          top: `${b.top}px`,
-                          width: `${b.width}%`,
-                          height: `${b.height}%`,
-                          position: 'absolute',
-                          zIndex: `${index}`,
-                        }}
-                />
-              }
-              {
-                b.contentType === 'code' &&
-                <div className={`target${index} code`}
+                <div className={`target${index} video`}
+                      key={index}
+                      onClick={(e) => handleClick(e, index)}
+                      onContextMenu={e => handleClick(e, index)}
                       style={{
                         left: `${b.left}px`,
                         top: `${b.top}px`,
@@ -235,37 +271,63 @@ const Slide = ({ slide, editSlide }) => {
                         position: 'absolute',
                         zIndex: `${index}`,
                         padding: '10px',
-                        backgroundColor: 'blue'
+                        background: 'lightblue',
                       }}>
+                  <video
+                        muted
+                        controls
+                        src={`${b.content}`}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                        }}
+                  />
+                </div>
+              }
+              {
+                b.contentType === 'code' &&
+                <div className={`target${index} code`}
+                      key={index}
+                      onClick={(e) => handleClick(e, index)}
+                      onContextMenu={e => handleClick(e, index)}
+                      style={{
+                        left: `${b.left}px`,
+                        top: `${b.top}px`,
+                        width: `${b.rows}%`,
+                        height: `${b.cols}%`,
+                        position: 'absolute',
+                        zIndex: `${index}`,
+                        padding: '10px',
+                        paddingTop: '0',
+                        backgroundColor: 'lightblue',
+                        borderRadius: '10px',
+                      }}>
+                  <div>
+                  <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
+                  <InputLabel id='demo-select-small-label'>Language</InputLabel>
+                      <Select
+                        labelId="demo-select-small-label"
+                        id="demo-select-small"
+                        value={language}
+                        label="Language"
+                        onChange={handleChange}
+                      >
+                        <MenuItem value={'javascript'}>Javascript</MenuItem>
+                        <MenuItem value={'python'}>Python</MenuItem>
+                        <MenuItem value={'cpp'}>C++</MenuItem>
+                      </Select>
+                  </FormControl>
+                  </div>
                   <Editor
-                      height='100%'
+                      height='85%'
                       width='100%'
                       theme="vs-dark"
-                      options={{ readOnly: false }}
-                      defaultLanguage="javascript"
+                      options={{ readOnly: false, fontSize: `${parseInt(b.fontSize) * 16}px` }}
+                      language={language}
                       defaultValue={b.content}
                       onMount={handleEditorDidMount}
                     />
                 </div>
-                // <textarea className={`target${index} text`}
-                //         key={index}
-                //         onClick={(e) => handleClick(e, index)}
-                //         cols={parseInt(b.height)}
-                //         rows={parseInt(b.width)}
-                //         defaultValue={b.content}
-                //         style={{
-                //           display: 'block',
-                //           left: `${b.left}px`,
-                //           top: `${b.top}px`,
-                //           position: 'absolute',
-                //           zIndex: `${index}`,
-                //           color: `${b.color}`,
-                //           border: '2px solid lightgrey',
-                //           overflow: 'hidden',
-                //           textAlign: 'left',
-                //           fontSize: `${b.fontSize}em`
-                //         }}>
-                //   </textarea>
               }
             </>
           ))
@@ -286,11 +348,6 @@ const Slide = ({ slide, editSlide }) => {
               right: width,
               bottom: height,
             }}
-            // individualGroupableProps={elements => {
-            //   if (elements.classList.contains('text')) {
-            //     elements.style.border = '2px solid lightgrey';
-            //   }
-            // }}
             onDrag={(e) => {
               e.target.style.transform = e.transform;
             }}
@@ -305,6 +362,234 @@ const Slide = ({ slide, editSlide }) => {
         }
       <SlideNumberDisplay>{slide.slide_no}</SlideNumberDisplay>
       </Content>
+      {
+        selectedBlockIndex !== null &&
+          <>
+            <>
+              {
+                <Dialog
+                  style={{ zIndex: 9999 }}
+                  open={textOpen}
+                  onClose={handleTextClose}
+                  PaperProps={{
+                    component: 'form',
+                    onSubmit: (event) => {
+                      event.preventDefault();
+                      const formData = new FormData(event.currentTarget);
+                      const formJson = Object.fromEntries(formData.entries());
+                      const newElements = [...elements];
+                      const newElement = newElements[selectedBlockIndex];
+                      newElement.content = formJson.content;
+                      newElement.fontSize = formJson.fontSize;
+                      newElement.color = formJson.color;
+                      setElements(newElements);
+                    },
+                  }}
+                >
+                  <DialogTitle>Edit a Textfiled</DialogTitle>
+                  <DialogContent>
+                  <TextField
+                      autoFocus
+                      margin="dense"
+                      id="content"
+                      name="content"
+                      label="Text"
+                      type="text"
+                      rows={4}
+                      multiline
+                      defaultValue={elements[selectedBlockIndex].content}
+                      fullWidth
+                      variant="standard"
+                      sx={{ border: '2px solid black', padding: '10px' }}
+                  />
+                  <TextField
+                      required
+                      margin="dense"
+                      id="fontSize"
+                      name="fontSize"
+                      label="Font-size (Only numbers))"
+                      type="number"
+                      defaultValue={elements[selectedBlockIndex].fontSize}
+                      fullWidth
+                      variant="standard"
+                  />
+                  <TextField
+                      required
+                      margin="dense"
+                      id="color"
+                      name="color"
+                      label="Color (HEX)"
+                      type="text"
+                      defaultValue={elements[selectedBlockIndex].color}
+                      fullWidth
+                      variant="standard"
+                  />
+                  </DialogContent>
+                  <DialogActions>
+                  <Button onClick={handleTextClose}>Cancel</Button>
+                  <Button type="submit" onClick={handleTextClose} >Submit</Button>
+                  </DialogActions>
+                </Dialog>
+              }
+            </>
+
+            <>
+              <Dialog
+                style={{ zIndex: 9999 }}
+                open={imgOpen}
+                onClose={handleImgClose}
+                PaperProps={{
+                  component: 'form',
+                  onSubmit: (event) => {
+                    event.preventDefault();
+                    const formData = new FormData(event.currentTarget);
+                    const formJson = Object.fromEntries(formData.entries());
+                    const newElements = [...elements];
+                    const newElement = newElements[selectedBlockIndex];
+                    newElement.content = formJson.url;
+                    newElement.desc = formJson.desc;
+                    setElements(newElements);
+                  },
+                }}
+              >
+                <DialogTitle>Edit an image</DialogTitle>
+                <DialogContent>
+                <TextField
+                    required
+                    margin="dense"
+                    id="url"
+                    name="url"
+                    label="URL or base64 string"
+                    type="url"
+                    defaultValue={elements[selectedBlockIndex].content}
+                    fullWidth
+                    variant="standard"
+                />
+                <TextField
+                    required
+                    margin="dense"
+                    id="desc"
+                    name="desc"
+                    label="Description"
+                    type="text"
+                    defaultValue={elements[selectedBlockIndex].desc}
+                    fullWidth
+                    variant="standard"
+                />
+                </DialogContent>
+                <DialogActions>
+                <Button onClick={handleImgClose}>Cancel</Button>
+                <Button type="submit" onClick={handleImgClose} >Submit</Button>
+                </DialogActions>
+              </Dialog>
+            </>
+
+            <>
+              <Dialog
+                  style={{ zIndex: 9999 }}
+                  open={videoOpen}
+                  onClose={handleVideoClose}
+                  PaperProps={{
+                    component: 'form',
+                    onSubmit: (event) => {
+                      event.preventDefault();
+                      const formData = new FormData(event.currentTarget);
+                      const formJson = Object.fromEntries(formData.entries());
+                      const newElements = [...elements];
+                      const newElement = newElements[selectedBlockIndex];
+                      newElement.content = formJson.url;
+                      newElement.autoplay = formJson.autoplay;
+                      setElements(newElements);
+                    },
+                  }}
+              >
+                  <DialogTitle>Edit a video</DialogTitle>
+                  <DialogContent>
+                  <TextField
+                      required
+                      margin="dense"
+                      id="url"
+                      name="url"
+                      label="URL"
+                      type="text"
+                      defaultValue={elements[selectedBlockIndex].content}
+                      fullWidth
+                      variant="standard"
+                  />
+                  <FormControlLabel
+                    required
+                    control={<Checkbox
+                      id="autoplay"
+                      name="autoplay"
+                      defaultChecked={elements[selectedBlockIndex].autoplay}
+                      />}
+                    label="Auto-play"
+                    />
+                  </DialogContent>
+                  <DialogActions>
+                  <Button onClick={handleVideoClose}>Cancel</Button>
+                  <Button type="submit" onClick={handleVideoClose} >Submit</Button>
+                  </DialogActions>
+              </Dialog>
+            </>
+
+            <>
+              <Dialog
+                style={{ zIndex: 9999 }}
+                open={codeOpen}
+                onClose={handleCodeClose}
+                PaperProps={{
+                  component: 'form',
+                  onSubmit: (event) => {
+                    event.preventDefault();
+                    const formData = new FormData(event.currentTarget);
+                    const formJson = Object.fromEntries(formData.entries());
+                    const newElements = [...elements];
+                    const newElement = newElements[selectedBlockIndex];
+                    newElement.content = formJson.code;
+                    newElement.fontSize = formJson.fontSize;
+                    console.log(formJson.code);
+                    setElements(newElements);
+                  },
+                }}
+              >
+                <DialogTitle>Edit a code block</DialogTitle>
+                <DialogContent>
+                <TextField
+                    required
+                    margin="dense"
+                    id="code"
+                    name="code"
+                    label="Code"
+                    type="text"
+                    defaultValue={elements[selectedBlockIndex].content}
+                    fullWidth
+                    rows={4}
+                    multiline
+                    variant="standard"
+                    sx={{ border: '2px solid black', padding: '10px' }}
+                />
+                <TextField
+                    required
+                    margin="dense"
+                    id="fontSize"
+                    name="fontSize"
+                    label="Font-size"
+                    type="number"
+                    defaultValue={elements[selectedBlockIndex].fontSize}
+                    fullWidth
+                    variant="standard"
+                />
+                </DialogContent>
+                <DialogActions>
+                <Button onClick={handleCodeClose}>Cancel</Button>
+                <Button type="submit" onClick={handleCodeClose} >Submit</Button>
+                </DialogActions>
+              </Dialog>
+            </>
+
+          </>
+        }
     </Container>
   )
 }
