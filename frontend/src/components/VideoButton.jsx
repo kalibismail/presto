@@ -61,7 +61,7 @@ const VideoButton = () => {
         </DialogContent>
         <DialogActions>
         <Button onClick={handleClose}>Cancel</Button>
-        <Button type="submit" onClick={handleOpen} >Submit</Button>
+        <Button type="submit" onClick={handleClose} >Submit</Button>
         </DialogActions>
       </Dialog>
       </>

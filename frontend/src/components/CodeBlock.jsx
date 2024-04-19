@@ -33,7 +33,7 @@ const CodeBlock = () => {
           },
         }}
     >
-        <DialogTitle>Crate a code block</DialogTitle>
+        <DialogTitle>Create a code block</DialogTitle>
         <DialogContent>
         <TextField
             required
@@ -71,7 +71,7 @@ const CodeBlock = () => {
         </DialogContent>
         <DialogActions>
         <Button onClick={handleClose}>Cancel</Button>
-        <Button type="submit" onClick={handleOpen} >Submit</Button>
+        <Button type="submit" onClick={handleClose} >Submit</Button>
         </DialogActions>
       </Dialog>
       </>

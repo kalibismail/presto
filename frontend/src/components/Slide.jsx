@@ -6,6 +6,14 @@ import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import Select from '@mui/material/Select';
 import FormControl from '@mui/material/FormControl';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import TextField from '@mui/material/TextField';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
+import Button from 'react-bootstrap/Button';
 
 const Slide = ({ slide, editSlide }) => {
   const [elements, setElements] = useState([]);
@@ -19,6 +27,11 @@ const Slide = ({ slide, editSlide }) => {
   const [clicks, setClicks] = useState(0);
   const [selectedBlockIndex, setSelectedBlockIndex] = useState(null);
   const editorRef = useRef(null);
+  const [textOpen, setTextOpen] = useState(false);
+  const [imgOpen, setImgOpen] = useState(false);
+  const [videoOpen, setVideoOpen] = useState(false);
+  const [codeOpen, setCodeOpen] = useState(false);
+
   // const [videoRefs, setVideoRefs] = useState([]);
   // const refs = useRef([]);
 
@@ -59,7 +72,7 @@ const Slide = ({ slide, editSlide }) => {
       singleClickTimer = setTimeout(function () {
         doSingleClickThing();
         setClicks(0);
-      }, 250);
+      }, 500);
     } else if (clicks === 2) {
       doDoubleClickThing();
       setClicks(0);
@@ -89,6 +102,15 @@ const Slide = ({ slide, editSlide }) => {
   };
 
   const doDoubleClickThing = () => {
+    if (elements[selectedBlockIndex].contentType === 'text') {
+      setTextOpen(true);
+    } else if (elements[selectedBlockIndex].contentType === 'img') {
+      setImgOpen(true);
+    } else if (elements[selectedBlockIndex].contentType === 'video') {
+      setVideoOpen(true);
+    } else if (elements[selectedBlockIndex].contentType === 'code') {
+      setCodeOpen(true);
+    }
     console.log('double clicked!');
   };
 
@@ -112,6 +134,22 @@ const Slide = ({ slide, editSlide }) => {
     setSelectedBlockIndex(null);
   }
 
+  const handleTextClose = () => {
+    setTextOpen(false);
+  };
+
+  const handleImgClose = () => {
+    setImgOpen(false);
+  };
+
+  const handleVideoClose = () => {
+    setVideoOpen(false);
+  };
+
+  const handleCodeClose = () => {
+    setCodeOpen(false);
+  };
+
   const handleEditorDidMount = (editor, monaco) => {
     editorRef.current = editor;
   }
@@ -129,7 +167,7 @@ const Slide = ({ slide, editSlide }) => {
         contentType,
         color: '#eb4034',
         content: 'Hello',
-        fontSize: '1.25',
+        fontSize: '2',
       });
     } else if (contentType === 'img') {
       newElements.push({
@@ -160,7 +198,7 @@ const Slide = ({ slide, editSlide }) => {
         contentType,
         color: '#eb4034',
         content: 'console.log("hello, world")',
-        fontSize: '1.25',
+        fontSize: '1',
       });
     }
     setElements(newElements);
@@ -284,7 +322,7 @@ const Slide = ({ slide, editSlide }) => {
                       height='85%'
                       width='100%'
                       theme="vs-dark"
-                      options={{ readOnly: false }}
+                      options={{ readOnly: false, fontSize: `${parseInt(b.fontSize) * 16}px` }}
                       language={language}
                       defaultValue={b.content}
                       onMount={handleEditorDidMount}
@@ -329,6 +367,253 @@ const Slide = ({ slide, editSlide }) => {
         }
       <SlideNumberDisplay>{slide.slide_no}</SlideNumberDisplay>
       </Content>
+      {
+          selectedBlockIndex !== null &&
+          <>
+            <>
+              <Dialog
+                style={{ zIndex: 9999 }}
+                open={textOpen}
+                onClose={handleTextClose}
+                PaperProps={{
+                  component: 'form',
+                  onSubmit: (event) => {
+                    event.preventDefault();
+                    // const formData = new FormData(event.currentTarget);
+                    // const formJson = Object.fromEntries(formData.entries());
+                    // const newElements = elements;
+                    // const newElement = newElements[selectedBlockIndex];
+                    // const rows = parseInt(formJson.rows);
+                    // const cols = parseInt(formJson.cols);
+                    // const text = formJson.content;
+                    // const fontSize = formJson.fontSize;
+                    // const color = formJson.color;
+                    // const content = '';
+                    // setElements(newElement);
+                  },
+                }}
+              >
+                <DialogTitle>Edit a Textfiled</DialogTitle>
+                <DialogContent>
+                <TextField
+                    required
+                    margin="dense"
+                    id="rows"
+                    name="rows"
+                    label="Rows (Only numbers)"
+                    type="number"
+                    fullWidth
+                    variant="standard"
+                />
+                <TextField
+                    required
+                    margin="dense"
+                    id="cols"
+                    name="cols"
+                    label="Cols (Only numbers)"
+                    type="number"
+                    fullWidth
+                    variant="standard"
+                />
+                <TextField
+                    autoFocus
+                    margin="dense"
+                    id="content"
+                    name="content"
+                    label="Text"
+                    type="text"
+                    rows={4}
+                    multiline
+                    fullWidth
+                    variant="standard"
+                    sx={{ border: '2px solid black', padding: '10px' }}
+                />
+                <TextField
+                    required
+                    margin="dense"
+                    id="fontSize"
+                    name="fontSize"
+                    label="Font-size (Only numbers))"
+                    type="number"
+                    fullWidth
+                    variant="standard"
+                />
+                <TextField
+                    required
+                    margin="dense"
+                    id="color"
+                    name="color"
+                    label="Color (HEX)"
+                    type="text"
+                    fullWidth
+                    variant="standard"
+                />
+                </DialogContent>
+                <DialogActions>
+                <Button onClick={handleTextClose}>Cancel</Button>
+                <Button type="submit" onClick={handleTextClose} >Submit</Button>
+                </DialogActions>
+              </Dialog>
+            </>
+
+            <>
+              <Dialog
+                style={{ zIndex: 9999 }}
+                open={imgOpen}
+                onClose={handleImgClose}
+                PaperProps={{
+                  component: 'form',
+                  onSubmit: (event) => {
+                    event.preventDefault();
+                    // const formData = new FormData(event.currentTarget);
+                    // const formJson = Object.fromEntries(formData.entries());
+                  },
+                }}
+              >
+                <DialogTitle>Edit an image</DialogTitle>
+                <DialogContent>
+                <TextField
+                    required
+                    margin="dense"
+                    id="size"
+                    name="size"
+                    label="Size"
+                    type="text"
+                    fullWidth
+                    variant="standard"
+                />
+                <TextField
+                    required
+                    margin="dense"
+                    id="url"
+                    name="url"
+                    label="URL or base64 string"
+                    type="url"
+                    fullWidth
+                    variant="standard"
+                />
+                <TextField
+                    required
+                    margin="dense"
+                    id="desc"
+                    name="desc"
+                    label="Description"
+                    type="text"
+                    fullWidth
+                    variant="standard"
+                />
+                </DialogContent>
+                <DialogActions>
+                <Button onClick={handleImgClose}>Cancel</Button>
+                <Button type="submit" onClick={handleImgClose} >Submit</Button>
+                </DialogActions>
+              </Dialog>
+            </>
+
+            <>
+              <Dialog
+                  style={{ zIndex: 9999 }}
+                  open={videoOpen}
+                  onClose={handleVideoClose}
+                  PaperProps={{
+                    component: 'form',
+                    onSubmit: (event) => {
+                      event.preventDefault();
+                      // const formData = new FormData(event.currentTarget);
+                      // const formJson = Object.fromEntries(formData.entries());
+                    },
+                  }}
+              >
+                  <DialogTitle>Edit a video</DialogTitle>
+                  <DialogContent>
+                  <TextField
+                      required
+                      margin="dense"
+                      id="size"
+                      name="size"
+                      label="Size"
+                      type="text"
+                      fullWidth
+                      variant="standard"
+                  />
+                  <TextField
+                      required
+                      margin="dense"
+                      id="url"
+                      name="url"
+                      label="URL"
+                      type="text"
+                      fullWidth
+                      variant="standard"
+                  />
+                  <FormControlLabel required control={<Checkbox />} label="Auto-play" />
+                  </DialogContent>
+                  <DialogActions>
+                  <Button onClick={handleVideoClose}>Cancel</Button>
+                  <Button type="submit" onClick={handleVideoClose} >Submit</Button>
+                  </DialogActions>
+              </Dialog>
+            </>
+
+            <>
+              <Dialog
+                style={{ zIndex: 9999 }}
+                open={codeOpen}
+                onClose={handleCodeClose}
+                PaperProps={{
+                  component: 'form',
+                  onSubmit: (event) => {
+                    event.preventDefault();
+                    // const formData = new FormData(event.currentTarget);
+                    // const formJson = Object.fromEntries(formData.entries());
+                  },
+                }}
+              >
+                <DialogTitle>Edit a code block</DialogTitle>
+                <DialogContent>
+                <TextField
+                    required
+                    margin="dense"
+                    id="size"
+                    name="size"
+                    label="Size"
+                    type="text"
+                    fullWidth
+                    variant="standard"
+                />
+                <TextField
+                    required
+                    margin="dense"
+                    id="code"
+                    name="code"
+                    label="Code"
+                    type="text"
+                    fullWidth
+                    rows={4}
+                    multiline
+                    variant="standard"
+                    sx={{ border: '2px solid black', padding: '10px' }}
+                />
+                <TextField
+                    required
+                    margin="dense"
+                    id="font-size"
+                    name="font-size"
+                    label="Font-size"
+                    type="text"
+                    fullWidth
+                    variant="standard"
+                />
+                </DialogContent>
+                <DialogActions>
+                <Button onClick={handleCodeClose}>Cancel</Button>
+                <Button type="submit" onClick={handleCodeClose} >Submit</Button>
+                </DialogActions>
+              </Dialog>
+            </>
+
+          </>
+        }
     </Container>
   )
 }
