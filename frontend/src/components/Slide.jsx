@@ -675,9 +675,7 @@ const SlideNumberDisplay = styled.div`
   right: 0;
   position: absolute;
   bottom: 0;
-  right: 0;
   padding: 10px;
-  
 `
 const ToolBar = styled.div`
   position: absolute;
