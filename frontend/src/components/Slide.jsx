@@ -603,6 +603,7 @@ const Container = styled.div`
 `
 
 const Content = styled.div`
+  position: relative;
   width: 100%;
   height: 100%;
 `
@@ -612,4 +613,8 @@ const SlideNumberDisplay = styled.div`
   width: 50px;
   font-size: 1em;
   color: #333333;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  text-align: center;
 `

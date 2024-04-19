@@ -23,6 +23,8 @@ const PresentationPage = ({ removeToken }) => {
   const [selectedSlideIndex, setSelectedSlideIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
+  const [thumbnail, setThumbnail] = useState(presentation.thumbnail);
+  const [thumbnailModalOpen, setThumbnailModalOpen] = useState(false);
   const navigate = useNavigate();
   const divRef = useRef(null);
 
@@ -57,6 +59,13 @@ const PresentationPage = ({ removeToken }) => {
     newPresentation.title = title
     setPresentation(newPresentation)
   }, [title])
+
+  useEffect(() => {
+    const newPresentation = { ...presentation }
+    console.log(thumbnail)
+    newPresentation.thumbnail = thumbnail
+    setPresentation(newPresentation)
+  }, [thumbnail])
 
   const focusDiv = () => {
     if (editOpen === false && divRef.current) {
@@ -176,6 +185,14 @@ const PresentationPage = ({ removeToken }) => {
     setEditOpen(false);
   };
 
+  const handleThumbnailModalOpen = () => {
+    setThumbnailModalOpen(true);
+  };
+
+  const handleThumbnailModalClose = () => {
+    setThumbnailModalOpen(false);
+  };
+
   const createBlock = (rows, cols, text, fontSize, color, type, content) => {
     console.log(rows, cols, text, fontSize, color);
     const element = {
@@ -200,6 +217,7 @@ const PresentationPage = ({ removeToken }) => {
         <Button variant='outlined' onClick={handleClickEditOpen} sx={{ maxWidth: 300, minHeight: 150, border: '2px solid black' }}>
             Edit title
         </Button>
+        <Button variant='outlined' onClick={handleThumbnailModalOpen}>Edit Thumbnail</Button>
         <Button onClick={addSlide} variant='text'> Add slides</Button>
         <Button onClick={deleteSlide} variant='text'>Delete slide</Button>
         <Dialog
@@ -235,6 +253,35 @@ const PresentationPage = ({ removeToken }) => {
               <Button onClick={handleEditClose}>Cancel</Button>
               <Button type='submit' onClick={handleEditClose}>Submit</Button>
             </DialogActions>
+        </Dialog>
+        <Dialog
+          open={thumbnailModalOpen}
+          onClose={handleThumbnailModalClose}
+          aria-labelledby='thumbnail-dialog-title'
+          PaperProps={{
+            onChange: (e) => {
+              // Handle image upload here
+              e.preventDefault()
+              const file = e.target.files[0];
+              const reader = new FileReader();
+              reader.onload = () => {
+                setThumbnail(reader.result);
+              };
+              reader.readAsDataURL(file)
+            }
+          }}
+        >
+          <DialogTitle id='thumbnail-dialog-title'>Change Thumbnail</DialogTitle>
+          <DialogContent>
+            <input
+              type='file'
+              accept='image/*'
+            />
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={handleThumbnailModalClose}>Cancel</Button>
+            <Button type='submit' onClick={handleThumbnailModalClose}>Save</Button>
+          </DialogActions>
         </Dialog>
         <BackDelete>
           <Arrows direction={'left'} leftSlide={leftSlide} hidden={!canLeft()}/>
