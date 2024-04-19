@@ -41,7 +41,7 @@ const ImageButton = () => {
             id="size"
             name="size"
             label="Size"
-            type="text"
+            type="number"
             fullWidth
             variant="standard"
         />
@@ -56,7 +56,6 @@ const ImageButton = () => {
             variant="standard"
         />
         <TextField
-            required
             margin="dense"
             id="desc"
             name="desc"

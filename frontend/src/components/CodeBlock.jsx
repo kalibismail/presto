@@ -41,7 +41,7 @@ const CodeBlock = () => {
             id="size"
             name="size"
             label="Size"
-            type="text"
+            type="number"
             fullWidth
             variant="standard"
         />
@@ -61,10 +61,10 @@ const CodeBlock = () => {
         <TextField
             required
             margin="dense"
-            id="font-size"
-            name="font-size"
-            label="Font-size"
-            type="text"
+            id="fontSize"
+            name="fontSize"
+            label="fontSize"
+            type="number"
             fullWidth
             variant="standard"
         />

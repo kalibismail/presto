@@ -96,12 +96,12 @@ const Slide = ({ slide, editSlide }) => {
   // }, [videoRefs]);
 
   const doSingleClickThing = () => {
-    console.log(elements);
     setDraggable(true);
     setResizeable(true);
   };
 
   const doDoubleClickThing = () => {
+    console.log(elements[selectedBlockIndex].contentType);
     if (elements[selectedBlockIndex].contentType === 'text') {
       setTextOpen(true);
     } else if (elements[selectedBlockIndex].contentType === 'img') {
@@ -117,9 +117,9 @@ const Slide = ({ slide, editSlide }) => {
   const handleClick = (e, index) => {
     e.preventDefault();
     e.stopPropagation();
+    setSelectedBlockIndex(index);
     if (e.type === 'click') {
       setClicks(clicks + 1);
-      setSelectedBlockIndex(index);
     } else if (e.type === 'contextmenu') {
       const newElements = elements.filter(element => elements.indexOf(element) !== selectedBlockIndex);
       setSelectedBlockIndex(null);
@@ -162,8 +162,8 @@ const Slide = ({ slide, editSlide }) => {
       newElements.push({
         left,
         top,
-        width: '10',
-        height: '10',
+        rows: '10',
+        cols: '10',
         contentType,
         color: '#eb4034',
         content: 'Hello',
@@ -193,8 +193,8 @@ const Slide = ({ slide, editSlide }) => {
       newElements.push({
         left,
         top,
-        width: '50',
-        height: '50',
+        rows: '50',
+        cols: '50',
         contentType,
         color: '#eb4034',
         content: 'console.log("hello, world")',
@@ -220,8 +220,8 @@ const Slide = ({ slide, editSlide }) => {
                     key={index}
                     onClick={(e) => handleClick(e, index)}
                     onContextMenu={e => handleClick(e, index)}
-                    cols={parseInt(b.height)}
-                    rows={parseInt(b.width)}
+                    cols={parseInt(b.cols)}
+                    rows={parseInt(b.rows)}
                     defaultValue={b.content}
                     style={{
                       display: 'block',
@@ -293,8 +293,8 @@ const Slide = ({ slide, editSlide }) => {
                       style={{
                         left: `${b.left}px`,
                         top: `${b.top}px`,
-                        width: `${b.width}%`,
-                        height: `${b.height}%`,
+                        width: `${b.rows}%`,
+                        height: `${b.cols}%`,
                         position: 'absolute',
                         zIndex: `${index}`,
                         padding: '10px',
@@ -348,11 +348,6 @@ const Slide = ({ slide, editSlide }) => {
               right: width,
               bottom: height,
             }}
-            // individualGroupableProps={elements => {
-            //   if (elements.classList.contains('text')) {
-            //     elements.style.border = '2px solid lightgrey';
-            //   }
-            // }}
             onDrag={(e) => {
               e.target.style.transform = e.transform;
             }}
@@ -368,92 +363,74 @@ const Slide = ({ slide, editSlide }) => {
       <SlideNumberDisplay>{slide.slide_no}</SlideNumberDisplay>
       </Content>
       {
-          selectedBlockIndex !== null &&
+        selectedBlockIndex !== null &&
           <>
             <>
-              <Dialog
-                style={{ zIndex: 9999 }}
-                open={textOpen}
-                onClose={handleTextClose}
-                PaperProps={{
-                  component: 'form',
-                  onSubmit: (event) => {
-                    event.preventDefault();
-                    // const formData = new FormData(event.currentTarget);
-                    // const formJson = Object.fromEntries(formData.entries());
-                    // const newElements = elements;
-                    // const newElement = newElements[selectedBlockIndex];
-                    // const rows = parseInt(formJson.rows);
-                    // const cols = parseInt(formJson.cols);
-                    // const text = formJson.content;
-                    // const fontSize = formJson.fontSize;
-                    // const color = formJson.color;
-                    // const content = '';
-                    // setElements(newElement);
-                  },
-                }}
-              >
-                <DialogTitle>Edit a Textfiled</DialogTitle>
-                <DialogContent>
-                <TextField
-                    required
-                    margin="dense"
-                    id="rows"
-                    name="rows"
-                    label="Rows (Only numbers)"
-                    type="number"
-                    fullWidth
-                    variant="standard"
-                />
-                <TextField
-                    required
-                    margin="dense"
-                    id="cols"
-                    name="cols"
-                    label="Cols (Only numbers)"
-                    type="number"
-                    fullWidth
-                    variant="standard"
-                />
-                <TextField
-                    autoFocus
-                    margin="dense"
-                    id="content"
-                    name="content"
-                    label="Text"
-                    type="text"
-                    rows={4}
-                    multiline
-                    fullWidth
-                    variant="standard"
-                    sx={{ border: '2px solid black', padding: '10px' }}
-                />
-                <TextField
-                    required
-                    margin="dense"
-                    id="fontSize"
-                    name="fontSize"
-                    label="Font-size (Only numbers))"
-                    type="number"
-                    fullWidth
-                    variant="standard"
-                />
-                <TextField
-                    required
-                    margin="dense"
-                    id="color"
-                    name="color"
-                    label="Color (HEX)"
-                    type="text"
-                    fullWidth
-                    variant="standard"
-                />
-                </DialogContent>
-                <DialogActions>
-                <Button onClick={handleTextClose}>Cancel</Button>
-                <Button type="submit" onClick={handleTextClose} >Submit</Button>
-                </DialogActions>
-              </Dialog>
+              {
+                <Dialog
+                  style={{ zIndex: 9999 }}
+                  open={textOpen}
+                  onClose={handleTextClose}
+                  PaperProps={{
+                    component: 'form',
+                    onSubmit: (event) => {
+                      event.preventDefault();
+                      const formData = new FormData(event.currentTarget);
+                      const formJson = Object.fromEntries(formData.entries());
+                      const newElements = [...elements];
+                      const newElement = newElements[selectedBlockIndex];
+                      newElement.content = formJson.content;
+                      newElement.fontSize = formJson.fontSize;
+                      newElement.color = formJson.color;
+                      setElements(newElements);
+                    },
+                  }}
+                >
+                  <DialogTitle>Edit a Textfiled</DialogTitle>
+                  <DialogContent>
+                  <TextField
+                      autoFocus
+                      margin="dense"
+                      id="content"
+                      name="content"
+                      label="Text"
+                      type="text"
+                      rows={4}
+                      multiline
+                      defaultValue={elements[selectedBlockIndex].content}
+                      fullWidth
+                      variant="standard"
+                      sx={{ border: '2px solid black', padding: '10px' }}
+                  />
+                  <TextField
+                      required
+                      margin="dense"
+                      id="fontSize"
+                      name="fontSize"
+                      label="Font-size (Only numbers))"
+                      type="number"
+                      defaultValue={elements[selectedBlockIndex].fontSize}
+                      fullWidth
+                      variant="standard"
+                  />
+                  <TextField
+                      required
+                      margin="dense"
+                      id="color"
+                      name="color"
+                      label="Color (HEX)"
+                      type="text"
+                      defaultValue={elements[selectedBlockIndex].color}
+                      fullWidth
+                      variant="standard"
+                  />
+                  </DialogContent>
+                  <DialogActions>
+                  <Button onClick={handleTextClose}>Cancel</Button>
+                  <Button type="submit" onClick={handleTextClose} >Submit</Button>
+                  </DialogActions>
+                </Dialog>
+              }
             </>
 
             <>
@@ -465,8 +442,13 @@ const Slide = ({ slide, editSlide }) => {
                   component: 'form',
                   onSubmit: (event) => {
                     event.preventDefault();
-                    // const formData = new FormData(event.currentTarget);
-                    // const formJson = Object.fromEntries(formData.entries());
+                    const formData = new FormData(event.currentTarget);
+                    const formJson = Object.fromEntries(formData.entries());
+                    const newElements = [...elements];
+                    const newElement = newElements[selectedBlockIndex];
+                    newElement.content = formJson.url;
+                    newElement.desc = formJson.desc;
+                    setElements(newElements);
                   },
                 }}
               >
@@ -475,20 +457,11 @@ const Slide = ({ slide, editSlide }) => {
                 <TextField
                     required
                     margin="dense"
-                    id="size"
-                    name="size"
-                    label="Size"
-                    type="text"
-                    fullWidth
-                    variant="standard"
-                />
-                <TextField
-                    required
-                    margin="dense"
                     id="url"
                     name="url"
                     label="URL or base64 string"
                     type="url"
+                    defaultValue={elements[selectedBlockIndex].content}
                     fullWidth
                     variant="standard"
                 />
@@ -499,6 +472,7 @@ const Slide = ({ slide, editSlide }) => {
                     name="desc"
                     label="Description"
                     type="text"
+                    defaultValue={elements[selectedBlockIndex].desc}
                     fullWidth
                     variant="standard"
                 />
@@ -519,8 +493,13 @@ const Slide = ({ slide, editSlide }) => {
                     component: 'form',
                     onSubmit: (event) => {
                       event.preventDefault();
-                      // const formData = new FormData(event.currentTarget);
-                      // const formJson = Object.fromEntries(formData.entries());
+                      const formData = new FormData(event.currentTarget);
+                      const formJson = Object.fromEntries(formData.entries());
+                      const newElements = [...elements];
+                      const newElement = newElements[selectedBlockIndex];
+                      newElement.content = formJson.url;
+                      newElement.autoplay = formJson.autoplay;
+                      setElements(newElements);
                     },
                   }}
               >
@@ -529,24 +508,23 @@ const Slide = ({ slide, editSlide }) => {
                   <TextField
                       required
                       margin="dense"
-                      id="size"
-                      name="size"
-                      label="Size"
-                      type="text"
-                      fullWidth
-                      variant="standard"
-                  />
-                  <TextField
-                      required
-                      margin="dense"
                       id="url"
                       name="url"
                       label="URL"
                       type="text"
+                      defaultValue={elements[selectedBlockIndex].content}
                       fullWidth
                       variant="standard"
                   />
-                  <FormControlLabel required control={<Checkbox />} label="Auto-play" />
+                  <FormControlLabel
+                    required
+                    control={<Checkbox
+                      id="autoplay"
+                      name="autoplay"
+                      defaultChecked={elements[selectedBlockIndex].autoplay}
+                      />}
+                    label="Auto-play"
+                    />
                   </DialogContent>
                   <DialogActions>
                   <Button onClick={handleVideoClose}>Cancel</Button>
@@ -564,8 +542,14 @@ const Slide = ({ slide, editSlide }) => {
                   component: 'form',
                   onSubmit: (event) => {
                     event.preventDefault();
-                    // const formData = new FormData(event.currentTarget);
-                    // const formJson = Object.fromEntries(formData.entries());
+                    const formData = new FormData(event.currentTarget);
+                    const formJson = Object.fromEntries(formData.entries());
+                    const newElements = [...elements];
+                    const newElement = newElements[selectedBlockIndex];
+                    newElement.content = formJson.code;
+                    newElement.fontSize = formJson.fontSize;
+                    console.log(formJson.code);
+                    setElements(newElements);
                   },
                 }}
               >
@@ -574,20 +558,11 @@ const Slide = ({ slide, editSlide }) => {
                 <TextField
                     required
                     margin="dense"
-                    id="size"
-                    name="size"
-                    label="Size"
-                    type="text"
-                    fullWidth
-                    variant="standard"
-                />
-                <TextField
-                    required
-                    margin="dense"
                     id="code"
                     name="code"
                     label="Code"
                     type="text"
+                    defaultValue={elements[selectedBlockIndex].content}
                     fullWidth
                     rows={4}
                     multiline
@@ -597,10 +572,11 @@ const Slide = ({ slide, editSlide }) => {
                 <TextField
                     required
                     margin="dense"
-                    id="font-size"
-                    name="font-size"
+                    id="fontSize"
+                    name="fontSize"
                     label="Font-size"
-                    type="text"
+                    type="number"
+                    defaultValue={elements[selectedBlockIndex].fontSize}
                     fullWidth
                     variant="standard"
                 />

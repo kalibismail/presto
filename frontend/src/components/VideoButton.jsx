@@ -43,7 +43,7 @@ const VideoButton = () => {
             id="size"
             name="size"
             label="Size"
-            type="text"
+            type="number"
             fullWidth
             variant="standard"
         />
