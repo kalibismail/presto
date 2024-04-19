@@ -273,7 +273,6 @@ const PresentationPage = ({ removeToken }) => {
           slides.length > 0 &&
           <Slide editSlide={editSlide} slide={slides[selectedSlideIndex]}>
             {slides[selectedSlideIndex].slide_no}
-
           </Slide>
         }
         <Tools createBlock={createBlock}></Tools>
