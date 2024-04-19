@@ -2,6 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import Moveable from 'react-moveable';
 import Editor from '@monaco-editor/react';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
+import FormControl from '@mui/material/FormControl';
 
 const Slide = ({ slide, editSlide }) => {
   const [elements, setElements] = useState([]);
@@ -17,6 +21,13 @@ const Slide = ({ slide, editSlide }) => {
   const editorRef = useRef(null);
   // const [videoRefs, setVideoRefs] = useState([]);
   // const refs = useRef([]);
+
+  const [language, setLanguage] = React.useState('');
+
+  const handleChange = (event) => {
+    setLanguage(event.target.value);
+  };
+
   useEffect(() => {
     setElements(slide.elements);
     const update = () => {
@@ -194,6 +205,7 @@ const Slide = ({ slide, editSlide }) => {
                 <img className={`target${index} img`}
                         key={index}
                         onClick={(e) => handleClick(e, index)}
+                        onContextMenu={e => handleClick(e, index)}
                         src={`${b.content}`}
                         alt={`${b.desc}`}
                         style={{
@@ -209,24 +221,10 @@ const Slide = ({ slide, editSlide }) => {
               }
               {
                 b.contentType === 'video' &&
-                <video className={`target${index} video`}
-                        key={index}
-                        muted
-                        controls
-                        src={`${b.content}`}
-                        style={{
-                          left: `${b.left}px`,
-                          top: `${b.top}px`,
-                          width: `${b.width}%`,
-                          height: `${b.height}%`,
-                          position: 'absolute',
-                          zIndex: `${index}`,
-                        }}
-                />
-              }
-              {
-                b.contentType === 'code' &&
-                <div className={`target${index} code`}
+                <div className={`target${index} video`}
+                      key={index}
+                      onClick={(e) => handleClick(e, index)}
+                      onContextMenu={e => handleClick(e, index)}
                       style={{
                         left: `${b.left}px`,
                         top: `${b.top}px`,
@@ -235,37 +233,63 @@ const Slide = ({ slide, editSlide }) => {
                         position: 'absolute',
                         zIndex: `${index}`,
                         padding: '10px',
-                        backgroundColor: 'blue'
+                        background: 'lightblue',
                       }}>
+                  <video
+                        muted
+                        controls
+                        src={`${b.content}`}
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                        }}
+                  />
+                </div>
+              }
+              {
+                b.contentType === 'code' &&
+                <div className={`target${index} code`}
+                      key={index}
+                      onClick={(e) => handleClick(e, index)}
+                      onContextMenu={e => handleClick(e, index)}
+                      style={{
+                        left: `${b.left}px`,
+                        top: `${b.top}px`,
+                        width: `${b.width}%`,
+                        height: `${b.height}%`,
+                        position: 'absolute',
+                        zIndex: `${index}`,
+                        padding: '10px',
+                        paddingTop: '0',
+                        backgroundColor: 'lightblue',
+                        borderRadius: '10px',
+                      }}>
+                  <div>
+                  <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
+                  <InputLabel id='demo-select-small-label'>Language</InputLabel>
+                      <Select
+                        labelId="demo-select-small-label"
+                        id="demo-select-small"
+                        value={language}
+                        label="Language"
+                        onChange={handleChange}
+                      >
+                        <MenuItem value={'javascript'}>Javascript</MenuItem>
+                        <MenuItem value={'python'}>Python</MenuItem>
+                        <MenuItem value={'cpp'}>C++</MenuItem>
+                      </Select>
+                  </FormControl>
+                  </div>
                   <Editor
-                      height='100%'
+                      height='85%'
                       width='100%'
                       theme="vs-dark"
                       options={{ readOnly: false }}
-                      defaultLanguage="javascript"
+                      language={language}
                       defaultValue={b.content}
                       onMount={handleEditorDidMount}
                     />
                 </div>
-                // <textarea className={`target${index} text`}
-                //         key={index}
-                //         onClick={(e) => handleClick(e, index)}
-                //         cols={parseInt(b.height)}
-                //         rows={parseInt(b.width)}
-                //         defaultValue={b.content}
-                //         style={{
-                //           display: 'block',
-                //           left: `${b.left}px`,
-                //           top: `${b.top}px`,
-                //           position: 'absolute',
-                //           zIndex: `${index}`,
-                //           color: `${b.color}`,
-                //           border: '2px solid lightgrey',
-                //           overflow: 'hidden',
-                //           textAlign: 'left',
-                //           fontSize: `${b.fontSize}em`
-                //         }}>
-                //   </textarea>
               }
             </>
           ))
