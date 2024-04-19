@@ -30,12 +30,12 @@ const TextButton = ({ addText }) => {
             event.preventDefault();
             const formData = new FormData(event.currentTarget);
             const formJson = Object.fromEntries(formData.entries());
-            const rows = parseInt(formJson.rows);
-            const cols = parseInt(formJson.cols);
+            const width = parseInt(formJson.width);
+            const height = parseInt(formJson.height);
             const content = formJson.content;
             const fontSize = parseInt(formJson.fontSize);
             const color = formJson.color;
-            addText(rows, cols, color, content, fontSize);
+            addText(width, height, color, content, fontSize);
           },
         }}
     >
@@ -44,9 +44,9 @@ const TextButton = ({ addText }) => {
         <TextField
             required
             margin="dense"
-            id="rows"
-            name="rows"
-            label="Rows (Only numbers)"
+            id="width"
+            name="width"
+            label="Width (Only numbers)"
             type="number"
             fullWidth
             variant="standard"
@@ -54,9 +54,9 @@ const TextButton = ({ addText }) => {
         <TextField
             required
             margin="dense"
-            id="cols"
-            name="cols"
-            label="Cols (Only numbers)"
+            id="height"
+            name="height"
+            label="Height (Only numbers)"
             type="number"
             fullWidth
             variant="standard"

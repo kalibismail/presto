@@ -30,11 +30,11 @@ const CodeBlock = ({ addCode }) => {
             event.preventDefault();
             const formData = new FormData(event.currentTarget);
             const formJson = Object.fromEntries(formData.entries());
-            const rows = formJson.rows;
-            const cols = formJson.cols;
+            const width = formJson.width;
+            const height = formJson.height;
             const content = formJson.code;
             const fontSize = formJson.fontSize;
-            addCode(rows, cols, content, fontSize);
+            addCode(width, height, content, fontSize);
           },
         }}
     >
@@ -43,9 +43,9 @@ const CodeBlock = ({ addCode }) => {
         <TextField
             required
             margin="dense"
-            id="rows"
-            name="rows"
-            label="Rows (Only numbers)"
+            id="width"
+            name="width"
+            label="Width (Only numbers)"
             type="number"
             fullWidth
             variant="standard"
@@ -53,9 +53,9 @@ const CodeBlock = ({ addCode }) => {
         <TextField
             required
             margin="dense"
-            id="cols"
-            name="cols"
-            label="Cols (Only numbers)"
+            id="height"
+            name="height"
+            label="Height (Only numbers)"
             type="number"
             fullWidth
             variant="standard"

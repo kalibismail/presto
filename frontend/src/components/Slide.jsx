@@ -136,13 +136,13 @@ const Slide = ({ slide, editSlide }) => {
     editorRef.current = editor;
   }
 
-  const addText = (rows, cols, color, content, fontSize) => {
+  const addText = (width, height, color, content, fontSize) => {
     const newElements = [...elements];
     newElements.push({
       left,
       top,
-      rows,
-      cols,
+      width,
+      height,
       contentType: 'text',
       color,
       content,
@@ -179,13 +179,13 @@ const Slide = ({ slide, editSlide }) => {
     setElements(newElements);
   }
 
-  const addCode = (rows, cols, content, fontSize) => {
+  const addCode = (width, height, content, fontSize) => {
     const newElements = [...elements];
     newElements.push({
       left,
       top,
-      rows,
-      cols,
+      width,
+      height,
       contentType: 'code',
       content,
       fontSize,
@@ -201,27 +201,32 @@ const Slide = ({ slide, editSlide }) => {
             <>
               {
               b.contentType === 'text' &&
-              <textarea className={`target${index} text`}
-                    key={index}
-                    onClick={(e) => handleClick(e, index)}
-                    onContextMenu={e => handleClick(e, index)}
-                    cols={parseInt(b.cols)}
-                    rows={parseInt(b.rows)}
-                    defaultValue={b.content}
-                    style={{
-                      display: 'block',
-                      left: `${b.left}px`,
-                      top: `${b.top}px`,
-                      position: 'absolute',
-                      zIndex: `${index}`,
-                      color: `${b.color}`,
-                      border: '2px solid lightgrey',
-                      overflow: 'hidden',
-                      textAlign: 'left',
-                      fontSize: `${b.fontSize}em`,
-                      resize: 'none',
-                    }}>
+              <div className={`target${index} text`}
+                        key={index}
+                        onClick={(e) => handleClick(e, index)}
+                        onContextMenu={e => handleClick(e, index)}
+                        style={{
+                          width: `${b.width}%`,
+                          height: `${b.height}%`,
+                          left: '0px',
+                          top: '0px',
+                          position: 'absolute',
+                          transform: `tranlate(${b.left}px, ${b.top}px)`,
+                          zIndex: `${index}`,
+                          color: `${b.color}`,
+                          resize: 'none',
+                        }}>
+                <textarea
+                  defaultValue={b.content}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    overflow: 'hidden',
+                    textAlign: 'left',
+                    fontSize: `${b.fontSize}em`
+                  }}>
                 </textarea>
+              </div>
               }
               {
                 b.contentType === 'img' &&
@@ -342,6 +347,8 @@ const Slide = ({ slide, editSlide }) => {
               e.target.style.width = `${newWidth}px`;
               e.target.style.height = `${newHeight}px`;
               e.target.style.transform = e.drag.transform;
+              // elements[selectedBlockIndex].width = newWidth;
+              // elements[selectedBlockIndex].height = newHeight;
             }}
           />
         }
