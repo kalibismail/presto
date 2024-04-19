@@ -8,12 +8,12 @@ import SpeedDial from '@mui/material/SpeedDial';
 import SpeedDialIcon from '@mui/material/SpeedDialIcon';
 import SpeedDialAction from '@mui/material/SpeedDialAction';
 
-const Tools = ({ createBlock }) => {
+const Tools = ({ addText, addImg, addVideo, addCode }) => {
   const actions = [
-    { icon: <TextButton createBlock={createBlock}/>, name: 'Test' },
-    { icon: <ImageButton createBlock={createBlock}/>, name: 'Image' },
-    { icon: <CodeBlock createBlock={createBlock}/>, name: 'Code' },
-    { icon: <VideoButton createBlock={createBlock}/>, name: 'Video' },
+    { icon: <TextButton addText={addText}/>, name: 'Test' },
+    { icon: <ImageButton addImg={addImg}/>, name: 'Image' },
+    { icon: <VideoButton addVideo={addVideo}/>, name: 'Video' },
+    { icon: <CodeBlock addCode={addCode}/>, name: 'Code' },
   ];
 
   return (

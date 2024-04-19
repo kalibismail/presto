@@ -7,7 +7,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import TextField from '@mui/material/TextField';
 
-const TextButton = ({ createBlock }) => {
+const TextButton = ({ addText }) => {
   const [open, setOpen] = useState(false);
   const handleOpen = () => {
     setOpen(true);
@@ -32,12 +32,10 @@ const TextButton = ({ createBlock }) => {
             const formJson = Object.fromEntries(formData.entries());
             const rows = parseInt(formJson.rows);
             const cols = parseInt(formJson.cols);
-            const text = formJson.content;
+            const content = formJson.content;
             const fontSize = parseInt(formJson.fontSize);
             const color = formJson.color;
-            const type = 'text'
-            const content = ''
-            createBlock(rows, cols, text, fontSize, color, type, content);
+            addText(rows, cols, color, content, fontSize);
           },
         }}
     >

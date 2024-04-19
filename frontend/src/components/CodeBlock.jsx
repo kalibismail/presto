@@ -7,7 +7,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import TextField from '@mui/material/TextField';
 
-const CodeBlock = () => {
+const CodeBlock = ({ addCode }) => {
   const [open, setOpen] = useState(false);
   const handleOpen = () => {
     setOpen(true);
@@ -28,8 +28,13 @@ const CodeBlock = () => {
           component: 'form',
           onSubmit: (event) => {
             event.preventDefault();
-            // const formData = new FormData(event.currentTarget);
-            // const formJson = Object.fromEntries(formData.entries());
+            const formData = new FormData(event.currentTarget);
+            const formJson = Object.fromEntries(formData.entries());
+            const rows = formJson.rows;
+            const cols = formJson.cols;
+            const content = formJson.code;
+            const fontSize = formJson.fontSize;
+            addCode(rows, cols, content, fontSize);
           },
         }}
     >
@@ -38,9 +43,19 @@ const CodeBlock = () => {
         <TextField
             required
             margin="dense"
-            id="size"
-            name="size"
-            label="Size"
+            id="rows"
+            name="rows"
+            label="Rows (Only numbers)"
+            type="number"
+            fullWidth
+            variant="standard"
+        />
+        <TextField
+            required
+            margin="dense"
+            id="cols"
+            name="cols"
+            label="Cols (Only numbers)"
             type="number"
             fullWidth
             variant="standard"
@@ -64,7 +79,7 @@ const CodeBlock = () => {
             id="fontSize"
             name="fontSize"
             label="fontSize"
-            type="number"
+            type="text"
             fullWidth
             variant="standard"
         />

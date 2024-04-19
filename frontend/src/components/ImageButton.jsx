@@ -7,7 +7,7 @@ import DialogContent from '@mui/material/DialogContent';
 import DialogTitle from '@mui/material/DialogTitle';
 import TextField from '@mui/material/TextField';
 
-const ImageButton = () => {
+const ImageButton = ({ addImg }) => {
   const [open, setOpen] = useState(false);
   const handleOpen = () => {
     setOpen(true);
@@ -28,8 +28,13 @@ const ImageButton = () => {
           component: 'form',
           onSubmit: (event) => {
             event.preventDefault();
-            // const formData = new FormData(event.currentTarget);
-            // const formJson = Object.fromEntries(formData.entries());
+            const formData = new FormData(event.currentTarget);
+            const formJson = Object.fromEntries(formData.entries());
+            const width = formJson.width;
+            const height = formJson.height;
+            const content = formJson.url;
+            const desc = formJson.desc;
+            addImg(width, height, content, desc);
           },
         }}
     >
@@ -38,9 +43,19 @@ const ImageButton = () => {
         <TextField
             required
             margin="dense"
-            id="size"
-            name="size"
-            label="Size"
+            id="width"
+            name="width"
+            label="Width"
+            type="number"
+            fullWidth
+            variant="standard"
+        />
+        <TextField
+            required
+            margin="dense"
+            id="height"
+            name="height"
+            label="Height"
             type="number"
             fullWidth
             variant="standard"

@@ -14,6 +14,7 @@ import TextField from '@mui/material/TextField';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import Button from 'react-bootstrap/Button';
+import Tools from './Tools';
 
 const Slide = ({ slide, editSlide }) => {
   const [elements, setElements] = useState([]);
@@ -196,11 +197,67 @@ const Slide = ({ slide, editSlide }) => {
         rows: '50',
         cols: '50',
         contentType,
-        color: '#eb4034',
         content: 'console.log("hello, world")',
         fontSize: '1',
       });
     }
+    setElements(newElements);
+  }
+
+  const addText = (rows, cols, color, content, fontSize) => {
+    const newElements = [...elements];
+    newElements.push({
+      left,
+      top,
+      rows,
+      cols,
+      contentType: 'text',
+      color,
+      content,
+      fontSize,
+    });
+    setElements(newElements);
+  }
+
+  const addImg = (width, height, content, desc) => {
+    const newElements = [...elements];
+    newElements.push({
+      left,
+      top,
+      width,
+      height,
+      contentType: 'img',
+      desc,
+      content
+    });
+    setElements(newElements);
+  }
+
+  const addVideo = (width, height, autoplay, content) => {
+    const newElements = [...elements];
+    newElements.push({
+      left,
+      top,
+      width,
+      height,
+      contentType: 'video',
+      autoplay,
+      content
+    });
+    setElements(newElements);
+  }
+
+  const addCode = (rows, cols, content, fontSize) => {
+    const newElements = [...elements];
+    newElements.push({
+      left,
+      top,
+      rows,
+      cols,
+      contentType: 'code',
+      content,
+      fontSize,
+    });
     setElements(newElements);
   }
 
@@ -361,6 +418,9 @@ const Slide = ({ slide, editSlide }) => {
           />
         }
       <SlideNumberDisplay>{slide.slide_no}</SlideNumberDisplay>
+      <ToolBar>
+        <Tools addText={addText} addImg={addImg} addVideo={addVideo} addCode={addCode}></Tools>
+      </ToolBar>
       </Content>
       {
         selectedBlockIndex !== null &&
@@ -612,4 +672,15 @@ const SlideNumberDisplay = styled.div`
   width: 50px;
   font-size: 1em;
   color: #333333;
+  right: 0;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 10px;
+  
+`
+const ToolBar = styled.div`
+  position: absolute;
+  right: 0;
+  padding-right: 15px;
 `

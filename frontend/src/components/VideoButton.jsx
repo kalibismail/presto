@@ -9,7 +9,7 @@ import TextField from '@mui/material/TextField';
 import Checkbox from '@mui/material/Checkbox';
 import FormControlLabel from '@mui/material/FormControlLabel';
 
-const VideoButton = () => {
+const VideoButton = ({ addVideo }) => {
   const [open, setOpen] = useState(false);
   const handleOpen = () => {
     setOpen(true);
@@ -30,8 +30,14 @@ const VideoButton = () => {
           component: 'form',
           onSubmit: (event) => {
             event.preventDefault();
-            // const formData = new FormData(event.currentTarget);
-            // const formJson = Object.fromEntries(formData.entries());
+            const formData = new FormData(event.currentTarget);
+            const formJson = Object.fromEntries(formData.entries());
+            const width = formJson.width;
+            const height = formJson.height;
+            const content = formJson.url;
+            const autoplay = formJson.autoplay;
+            console.log(autoplay);
+            addVideo(width, height, autoplay, content);
           },
         }}
     >
@@ -40,9 +46,19 @@ const VideoButton = () => {
         <TextField
             required
             margin="dense"
-            id="size"
-            name="size"
-            label="Size"
+            id="width"
+            name="width"
+            label="Width"
+            type="number"
+            fullWidth
+            variant="standard"
+        />
+        <TextField
+            required
+            margin="dense"
+            id="height"
+            name="height"
+            label="Height"
             type="number"
             fullWidth
             variant="standard"
@@ -57,7 +73,13 @@ const VideoButton = () => {
             fullWidth
             variant="standard"
         />
-        <FormControlLabel required control={<Checkbox />} label="Auto-play" />
+        <FormControlLabel
+            required
+            control={<Checkbox
+              id="autoplay"
+              name="autoplay"
+            />}
+            label="Auto-play" />
         </DialogContent>
         <DialogActions>
         <Button onClick={handleClose}>Cancel</Button>

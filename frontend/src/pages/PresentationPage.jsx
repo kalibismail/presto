@@ -12,7 +12,6 @@ import TextField from '@mui/material/TextField';
 import { PresentationsContext } from '../PresentationsContext';
 import Arrows from '../components/Arrows';
 import Slide from '../components/Slide';
-import Tools from '../components/Tools';
 
 const PresentationPage = ({ removeToken }) => {
   const { presentationId } = useParams();
@@ -176,21 +175,21 @@ const PresentationPage = ({ removeToken }) => {
     setEditOpen(false);
   };
 
-  const createBlock = (rows, cols, text, fontSize, color, type, content) => {
-    console.log(rows, cols, text, fontSize, color);
-    const element = {
-      type,
-      content,
-      rows,
-      cols,
-      text,
-      fontSize,
-      color,
-    }
-    const newSlide = { ...slides[selectedSlideIndex] }
-    newSlide.elements.push(element)
-    editSlide(newSlide)
-  }
+  // const createBlock = (rows, cols, text, fontSize, color, type, content) => {
+  //   console.log(rows, cols, text, fontSize, color);
+  //   const element = {
+  //     type,
+  //     content,
+  //     rows,
+  //     cols,
+  //     text,
+  //     fontSize,
+  //     color,
+  //   }
+  //   const newSlide = { ...slides[selectedSlideIndex] }
+  //   newSlide.elements.push(element)
+  //   editSlide(newSlide)
+  // }
 
   return (
     <div tabIndex={0} ref={divRef} onKeyDown={handleKeyDown} style={{ overflow: 'hidden' }}>
@@ -275,7 +274,6 @@ const PresentationPage = ({ removeToken }) => {
             {slides[selectedSlideIndex].slide_no}
           </Slide>
         }
-        <Tools createBlock={createBlock}></Tools>
       </Container>
     </div>
   );
