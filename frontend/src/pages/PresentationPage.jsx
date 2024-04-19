@@ -192,22 +192,6 @@ const PresentationPage = ({ removeToken }) => {
     setThumbnailModalOpen(false);
   };
 
-  // const createBlock = (rows, cols, text, fontSize, color, type, content) => {
-  //   console.log(rows, cols, text, fontSize, color);
-  //   const element = {
-  //     type,
-  //     content,
-  //     rows,
-  //     cols,
-  //     text,
-  //     fontSize,
-  //     color,
-  //   }
-  //   const newSlide = { ...slides[selectedSlideIndex] }
-  //   newSlide.elements.push(element)
-  //   editSlide(newSlide)
-  // }
-
   return (
     <div tabIndex={0} ref={divRef} onKeyDown={handleKeyDown} style={{ overflow: 'hidden' }}>
       <NavBar name={'Presentation'} removeToken={removeToken} />
@@ -333,7 +317,6 @@ const Container = styled.div`
   height: calc(100vh - 66px - 48px);
   gap: 10px;
   padding: 10px;
-  background-color: black;
 `;
 
 const Title = styled.div`
@@ -367,12 +350,12 @@ const ListElement = styled.div`
   width: 200px;
   height: 150px;
   flex-shrink: 0;
-  background-color: pink;
+  border: 1px solid #000;
   transition: background-color 0.3s ease;
   cursor: pointer;
 
   &:hover {
-    background-color: lightblue;
+    background-color: #F6FAFE;
   }
 `;
 

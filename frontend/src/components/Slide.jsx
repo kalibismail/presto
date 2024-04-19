@@ -263,10 +263,6 @@ const Slide = ({ slide, editSlide }) => {
 
   return (
     <Container>
-      {/* <button onClick={(e) => addElement(e, 'text')}>add text</button>
-      <button onClick={(e) => addElement(e, 'img')}>add img</button>
-      <button onClick={(e) => addElement(e, 'video')}>add video</button>
-      <button onClick={(e) => addElement(e, 'code')}>add code</button> */}
       <Content className='preview' ref={contentRef} onClick={outFocus}>
         {slide.elements.length > 0 &&
           slide.elements.map((b, index) => (
@@ -657,9 +653,11 @@ const Slide = ({ slide, editSlide }) => {
 export default Slide;
 
 const Container = styled.div`
+  position: relative;
   width: 100%;
   height: 100%;
   background: white;
+  border: 1px solid #000;
 `
 
 const Content = styled.div`
@@ -672,7 +670,8 @@ const SlideNumberDisplay = styled.div`
   width: 50px;
   font-size: 1em;
   color: #333333;
-  right: 0;
+  text-align: center;
+  left: 0;
   position: absolute;
   bottom: 0;
   padding: 10px;
