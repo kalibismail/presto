@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import Moveable from 'react-moveable';
 
 const Slide = ({ slide, editSlide }) => {
-  const [block, setBlocks] = useState([]);
+  const [elements, setElements] = useState([]);
   const [isDraggable, setDraggable] = useState(false);
   const [isResizeable, setResizeable] = useState(false);
   const contentRef = useRef(null);
@@ -15,7 +15,7 @@ const Slide = ({ slide, editSlide }) => {
   const [selectedBlockIndex, setSelectedBlockIndex] = useState(null);
 
   useEffect(() => {
-    setBlocks([]);
+    setElements(slide.elements);
     const update = () => {
       if (contentRef.current) {
         setWidth(contentRef.current.offsetWidth);
@@ -34,6 +34,12 @@ const Slide = ({ slide, editSlide }) => {
   }, []);
 
   useEffect(() => {
+    const newSlide = { ...slide }
+    newSlide.elements = elements
+    editSlide(newSlide)
+  }, [elements])
+
+  useEffect(() => {
     let singleClickTimer;
     if (clicks === 1) {
       singleClickTimer = setTimeout(function () {
@@ -48,7 +54,7 @@ const Slide = ({ slide, editSlide }) => {
   }, [clicks]);
 
   const doSingleClickThing = () => {
-    console.log(block);
+    console.log(elements);
     setDraggable(true);
     setResizeable(true);
   };
@@ -64,10 +70,9 @@ const Slide = ({ slide, editSlide }) => {
       setClicks(clicks + 1);
       setSelectedBlockIndex(index);
     } else if (e.type === 'contextmenu') {
-      const newBlock = [...block];
-      delete newBlock[selectedBlockIndex];
+      const newElements = elements.filter(element => elements.indexOf(element) !== selectedBlockIndex);
       setSelectedBlockIndex(null);
-      setBlocks(newBlock);
+      setElements(newElements);
       console.log('Right click');
     }
   };
@@ -80,10 +85,10 @@ const Slide = ({ slide, editSlide }) => {
 
   const addElement = (e, contentType) => {
     e.preventDefault();
-    const newBlock = [...block];
+    const newElements = [...elements];
 
     if (contentType === 'text') {
-      newBlock.push({
+      newElements.push({
         left,
         top,
         width: '10',
@@ -91,10 +96,10 @@ const Slide = ({ slide, editSlide }) => {
         contentType,
         color: '#eb4034',
         content: 'Hello',
-        fontSzie: '1.25',
+        fontSize: '1.25',
       });
     } else if (contentType === 'img') {
-      newBlock.push({
+      newElements.push({
         left,
         top,
         width: '10',
@@ -104,7 +109,7 @@ const Slide = ({ slide, editSlide }) => {
         content: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8vCGjalXRvCdH4L5kaI0MaQP2N5a0aV5pzZF1UZq0Zw&s',
       });
     } else if (contentType === 'video') {
-      newBlock.push({
+      newElements.push({
         left,
         top,
         width: '20',
@@ -114,7 +119,7 @@ const Slide = ({ slide, editSlide }) => {
         content: 'https://stream.mux.com/6fiGM5ChLz8T66ZZiuzk1KZuIKX8zJz00/medium.mp4',
       });
     } else if (contentType === 'code') {
-      newBlock.push({
+      newElements.push({
         left,
         top,
         width: '10',
@@ -122,10 +127,10 @@ const Slide = ({ slide, editSlide }) => {
         contentType,
         color: '#eb4034',
         content: 'print("hello, world")',
-        fontSzie: '1.25',
+        fontSize: '1.25',
       });
     }
-    setBlocks(newBlock);
+    setElements(newElements);
   }
 
   return (
@@ -135,14 +140,15 @@ const Slide = ({ slide, editSlide }) => {
       <button onClick={(e) => addElement(e, 'video')}>add video</button>
       <button onClick={(e) => addElement(e, 'code')}>add code</button>
       <Content className='preview' ref={contentRef} onClick={outFocus}>
-        {block.length > 0 &&
-          block.map((b, index) => (
+        {slide.elements.length > 0 &&
+          slide.elements.map((b, index) => (
             <>
               {
               b.contentType === 'text' &&
               <textarea className={`target${index} text`}
                     key={index}
                     onClick={(e) => handleClick(e, index)}
+                    onContextMenu={e => handleClick(e, index)}
                     cols={parseInt(b.height)}
                     rows={parseInt(b.width)}
                     defaultValue={b.content}
@@ -237,9 +243,9 @@ const Slide = ({ slide, editSlide }) => {
               right: width,
               bottom: height,
             }}
-            // individualGroupableProps={element => {
-            //   if (element.classList.contains('text')) {
-            //     element.style.border = '2px solid lightgrey';
+            // individualGroupableProps={elements => {
+            //   if (elements.classList.contains('text')) {
+            //     elements.style.border = '2px solid lightgrey';
             //   }
             // }}
             onDrag={(e) => {
