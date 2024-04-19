@@ -193,7 +193,7 @@ const PresentationPage = ({ removeToken }) => {
   }
 
   return (
-    <div tabIndex={0} ref={divRef} onKeyDown={handleKeyDown}>
+    <div tabIndex={0} ref={divRef} onKeyDown={handleKeyDown} style={{ overflow: 'hidden' }}>
       <NavBar name={'Presentation'} removeToken={removeToken} />
       <Title >
         <label><h1>{title}</h1></label>

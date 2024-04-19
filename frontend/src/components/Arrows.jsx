@@ -10,7 +10,7 @@ const Arrows = ({ direction, leftSlide, rightSlide, hidden }) => {
           hidden
             ? <EmptyArrowDiv>
             </EmptyArrowDiv>
-            : <ArrowDiv onClick={leftSlide} style={{ cursor: 'pointer' }}>
+            : <ArrowDiv onClick={leftSlide} style={{ cursor: 'pointer', userSelect: 'none' }}>
               <FaLongArrowAltLeft/>
             </ArrowDiv>
         }
@@ -23,7 +23,7 @@ const Arrows = ({ direction, leftSlide, rightSlide, hidden }) => {
           hidden
             ? <EmptyArrowDiv>
             </EmptyArrowDiv>
-            : <ArrowDiv onClick={rightSlide} style={{ cursor: 'pointer' }}>
+            : <ArrowDiv onClick={rightSlide} style={{ cursor: 'pointer', userSelect: 'none' }}>
               <FaLongArrowAltRight/>
             </ArrowDiv>
         }

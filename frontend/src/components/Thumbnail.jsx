@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const Thumbnail = ({ presentation }) => {
   const navigate = useNavigate();
+  const [hover, setHover] = useState(false)
 
   const { id, title, desc } = presentation
 
@@ -11,16 +12,16 @@ const Thumbnail = ({ presentation }) => {
   }
 
   return (
-   <div onClick={display}>
-      <div style={{ background: 'red', maxWidth: '300px', height: '150px', display: 'flex', flexDirection: 'row' }}>
-        <div style={{ background: 'blue', width: '140px', height: '140px', margin: '5px', display: 'inline-block' }}>
-          Thumbnail {id}
+   <div onClick={display} onMouseOver={() => setHover(true)} onMouseLeave={() => setHover(false)} style={{ cursor: 'pointer', background: hover ? '#F6FAFE' : '#fff' }}>
+      <div style={{ maxWidth: '300px', height: '150px', display: 'flex', flexDirection: 'row', border: `1px solid ${hover ? '#1976D2' : '#000'}`, borderRadius: '4px' }}>
+        <div style={{ width: '140px', height: '140px', margin: '5px', display: 'inline-block' }}>
+          <img src={`${presentation.thumbnail}`} style={{ width: '140px', height: '140px', borderRadius: '4px' }}/>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', flex: '1' }}>
-          <div style={{ background: 'green', width: '140px', height: '20px', margin: '5px' }}>
-            {title}
+          <div style={{ width: '140px', height: '20px', margin: '5px' }}>
+            {title.length > 17 ? `${title.slice(0, 16)}...` : title}
           </div>
-          <div style={{ background: 'yellow', width: '140px', height: '110px', margin: '5px' }}>
+          <div style={{ width: '140px', height: '110px', margin: '5px', overflowWrap: 'anywhere' }}>
             {desc}
           </div>
         </div>
